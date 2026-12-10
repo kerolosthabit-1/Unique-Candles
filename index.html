@@ -536,7 +536,7 @@ html[data-theme="dark"] .ci-var{color:#7cf0bf}
   <section class="trust">
     <div class="wrap trust-grid">
       <div class="trust-item"><i>💵</i><div><b>دفع عند الاستلام</b><small>عاين الأوردر قبل ما تدفع</small></div></div>
-      <div class="trust-item"><i>🚚</i><div><b>تغليف أنيق</b><small>لباب البيت في أسرع وقت</small></div></div>
+      <div class="trust-item"><i>🚚</i><div><b>تغليف أنيق</b><small>لباب البيتفي أسرع وقت</small></div></div>
       <div class="trust-item"><i>🏬</i><div><b>استلام من الفرع</b><small>من غير رسوم توصيل</small></div></div>
       <div class="trust-item"><i>🛡️</i><div><b>ضمان الجودة</b><small>روائح مميزة 100%</small></div></div>
     </div>
@@ -572,12 +572,7 @@ html[data-theme="dark"] .ci-var{color:#7cf0bf}
         <p id="infoDelivery">بنوصّل لباب البيت. رسوم التوصيل واضحة قبل تأكيد الأوردر، والدفع عند الاستلام.</p>
         <div class="info-list" id="infoDeliveryList"></div>
       </div>
-      <div class="info-card">
-        <h3>🏬 الاستلام من الفرع</h3>
-        <p id="infoPickup">تقدر تطلب وتستلم بنفسك من الفرع من غير رسوم توصيل.</p>
-        <div class="info-list" id="infoPickupList"></div>
-      </div>
-    </div>
+</div>
   </section>
 </main>
 
@@ -657,12 +652,7 @@ html[data-theme="dark"] .ci-var{color:#7cf0bf}
     </div>
     <div class="sheet-body">
       <div id="checkoutAlert"></div>
-
-      <div class="seg" id="fulfillmentSeg">
-        <button type="button" data-ful="delivery" class="on">🚚 توصيل<small>لباب البيت</small></button>
-        <button type="button" data-ful="pickup">🏬 استلام من الفرع<small>من غير توصيل</small></button>
-      </div>
-
+      <!-- pickup disabled: delivery only -->
       <div class="two">
         <div class="field"><label>الاسم بالكامل <em>*</em></label><input id="coName" maxlength="60" autocomplete="name" placeholder="مثال: أحمد محمد"></div>
         <div class="field"><label>رقم الموبايل <em>*</em></label><input id="coPhone" inputmode="tel" maxlength="15" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
@@ -674,10 +664,7 @@ html[data-theme="dark"] .ci-var{color:#7cf0bf}
           <div class="field"><label>العنوان بالتفصيل <em>*</em></label><input id="coAddress" maxlength="160" placeholder="شارع، رقم عمارة، الدور، علامة مميزة"></div>
         </div>
       </div>
-
-      <div id="pickupBox" class="alert ok" hidden></div>
-
-      <div class="field"><label>طريقة الدفع</label><div class="pays" id="payList"></div></div>
+<div class="field"><label>طريقة الدفع</label><div class="pays" id="payList"></div></div>
       <div class="field" id="payProofWrap" hidden>
         <label>إثبات التحويل (إنستاباي) <em>*</em></label>
         <div class="proof-box">
@@ -799,7 +786,7 @@ let cart=[];
 let activeCat='';
 let query='';
 let sortBy='default';
-let fulfillment='delivery';
+let fulfillment='delivery'; // pickup disabled
 let payment='cod';
 let selectedZone='';
 let payProof='';
@@ -1051,7 +1038,7 @@ async function doShare(url,title,text){
 }
 function shareStore(){
   const name=(store&&store.name)||'Unique Candles';
-  doShare(shareUrlFor(),name,'اطلب من '+name+' أونلاين — تغليف أنيق أو استلام من الفرع 🛍');
+  doShare(shareUrlFor(),name,'اطلب من '+name+' أونلاين — تغليف أنيق  🛍');
 }
 function shareProduct(){
   if(!currentProduct){shareStore();return}
@@ -1085,7 +1072,7 @@ function updateSeo(){
   const url=shareUrlFor();
   const img=new URL('logo.jpg',BASE_URL).href;
   const firstImg=(products.find(p=>p.img)||{}).img;
-  const desc=`${name} — اطلب أونلاين${zs.length?' وتوصيل حسب منطقتك':' وتغليف أنيق'} أو استلام من الفرع.${fee>0?' رسوم توصيل '+money(fee)+'.':''}${store&&store.phone?' للتواصل: '+store.phone:''}`;
+  const desc=`${name} — اطلب أونلاين${zs.length?' وتوصيل حسب منطقتك':' وتغليف أنيق'} .${fee>0?' رسوم توصيل '+money(fee)+'.':''}${store&&store.phone?' للتواصل: '+store.phone:''}`;
   document.title=name+' — اطلب أونلاين';
   const set=(sel,attr,val)=>{const el=document.querySelector(sel);if(el&&val)el.setAttribute(attr,val)};
   set('meta[name="description"]','content',desc);
@@ -1228,7 +1215,7 @@ function zoneFee(name){
   return z?z.fee:null;
 }
 function deliveryFee(){
-  if(fulfillment==='pickup')return 0;
+  if(false) return 0;
   const zs=storeZones();
   let fee=Number(store&&store.deliveryFee)||0;
   if(zs.length){
@@ -1355,7 +1342,7 @@ function hydrateStore(){
     `<span>💵 <b>الدفع:</b> ${esc(payLabels)}</span>`
   ].filter(Boolean).join('');
   if($('#cartNote'))$('#cartNote').textContent=(zs.length?'رسوم التوصيل بتتحسب حسب منطقتك في الخطوة الجاية. ':'رسوم التوصيل بتتحسب في الخطوة الجاية. ')+'طرق الدفع: '+payLabels;
-  $('#infoPickupList').innerHTML=[
+  const ipl=$('#infoPickupList'); if(ipl) ipl.innerHTML=[
     store.address?`<span>📍 <b>العنوان:</b> ${esc(store.address)}</span>`:'',
     store.hours?`<span>🕒 <b>المواعيد:</b> ${esc(store.hours)}</span>`:'',
     store.phone?`<span>📞 <b>للتواصل:</b> ${esc(store.phone)}</span>`:''
@@ -1760,13 +1747,13 @@ function openCheckout(){
   openModal('checkoutModal');
   setTimeout(()=>{$('#coName').focus()},250);
 }
-function setFulfillment(f,silent){
+function setFulfillment(f,silent){ f='delivery'; fulfillment='delivery';
   fulfillment=f==='pickup'?'pickup':'delivery';
-  $$('#fulfillmentSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ful===fulfillment));
-  $('#deliveryFields').hidden=fulfillment==='pickup';
-  $('#pickupBox').hidden=fulfillment!=='pickup';
-  if(fulfillment==='pickup'){
-    $('#pickupBox').innerHTML='🏬 <b>الاستلام من الفرع:</b> '+(store.address?esc(store.address):'العنوان هيظهر هنا')+
+  const fseg=document.querySelectorAll('#fulfillmentSeg button'); if(fseg.length) fseg.forEach(b=>b.classList.toggle('on',b.dataset.ful===fulfillment));
+  if($('#deliveryFields')) $('#deliveryFields').hidden=false;
+  if($('#pickupBox')) $('#pickupBox').hidden=true;
+  if(false){ // pickup disabled
+    const pb=$('#pickupBox'); if(pb) pb.innerHTML='🏬 <b>الاستلام من الفرع:</b> '+(store.address?esc(store.address):'العنوان هيظهر هنا')+
       (store.hours?' · <b>المواعيد:</b> '+esc(store.hours):'')+
       (store.pickupNote?'<br>'+esc(store.pickupNote):'');
   }
@@ -1921,7 +1908,7 @@ function orderError(d){
 }
 function showSuccess(o){
   const wa=waLink(`أوردر ${o.code} — ${money(o.total)}`);
-  const pickup=o.fulfillment==='pickup';
+  const pickup=false;
   $('#successBody').innerHTML=`<div class="success">
     <div class="tick">✓</div>
     <h3>تم استلام أوردرك 🎉</h3>
@@ -1969,7 +1956,7 @@ async function trackOrder(e){
     const o=data.order;
     try{rememberOrder({code:o.code,phone,items:o.items||[],total:o.total,subtotal:o.subtotal,deliveryFee:o.deliveryFee,status:o.status,fulfillment:o.fulfillment,payment:o.payment,zone:o.area,at:Date.now()})}catch(e){}
     const st=STATUS_LABEL[o.status]||{t:o.status,c:'new'};
-    const pickup=o.fulfillment==='pickup';
+    const pickup=false;
     const done=o.status==='done';
     const bad=o.status==='rejected'||o.status==='cancelled';
     const stLabel=o.status==='ready'?(pickup?'جاهز للاستلام':'جاهز للتوصيل'):st.t;
@@ -2056,7 +2043,7 @@ function bindEvents(){
     syncPmQty();
     renderPmOpts();
   });
-  $$('#fulfillmentSeg button').forEach(b=>b.onclick=()=>setFulfillment(b.dataset.ful));
+  const fseg2=document.querySelectorAll('#fulfillmentSeg button'); if(fseg2.length) fseg2.forEach(b=>b.onclick=()=>setFulfillment(b.dataset.ful));
   $('#coZone').addEventListener('change',()=>{selectedZone=$('#coZone').value;renderZones();renderCheckoutSummary()});
   $('#coPayRef').addEventListener('input',()=>renderCheckoutSummary());
   $('#coProofBtn').onclick=()=>$('#coProofFile').click();
