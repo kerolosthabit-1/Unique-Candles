@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Vape Zone">
+<meta name="apple-mobile-web-app-title" content="Unique Candles">
 <link rel="manifest" href="manifest.webmanifest">
 <script>
-try{var t=localStorage.getItem('vapestock_theme_v1');if(t!=='light'&&t!=='dark'&&t!=='navy')t='dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f3f5f9':t==='navy'?'#0d1119':'#000000')}catch(e){}
+try{var t=localStorage.getItem('ucandles_theme_v1');if(t!=='light'&&t!=='dark'&&t!=='navy')t='dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f3f5f9':t==='navy'?'#0d1119':'#000000')}catch(e){}
 </script>
-<title>Vape Zone — جرد ومبيعات (أونلاين)</title>
+<title>Unique Candles — جرد ومبيعات (أونلاين)</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -471,7 +471,7 @@ tbody tr:nth-child(10){animation-delay:.27s}
 <div class="bg-scrim" id="bgScrim" aria-hidden="true"></div>
 <div class="app" id="appRoot" hidden>
 <header>
-  <div class="brand"><div class="logo"><img src="logo.png" alt="Vape Zone"></div><div><h1>Vape Zone</h1><p>إدارة المخزون والمبيعات · مزامنة لحظية بين أجهزتك</p></div></div>
+  <div class="brand"><div class="logo"><img src="logo.jpg" alt="Unique Candles"></div><div><h1>Unique Candles</h1><p>إدارة المخزون والمبيعات · مزامنة لحظية بين أجهزتك</p></div></div>
   <div class="header-actions">
     <span class="account-chip" id="accountInfo" title="الحساب الحالي"></span>
     <button class="secondary" id="logoutBtn">تسجيل الخروج</button>
@@ -551,7 +551,7 @@ tbody tr:nth-child(10){animation-delay:.27s}
 <section class="view" id="view-settings">
   <div class="page-title"><div><h2>الإعدادات والنسخ الاحتياطي</h2><p>حافظ على بيانات المحل وانقلها بين الأجهزة.</p></div></div>
   <div class="panel"><h3>بيانات المحل</h3><form id="settingsForm"><div class="form-grid"><div class="field"><label>اسم المحل</label><input id="shopName" placeholder="اسم المحل"></div><div class="field"><label>العملة</label><input value="جنيه مصري (ج.م)" disabled></div></div><div class="form-actions"><button type="submit">حفظ الإعدادات</button></div></form><div class="data-meter"><span>حجم البيانات: <b id="dataSize">0</b></span><span>صور الأصناف: <b id="imgCount">0</b></span><span id="dataHint">الصور بتتصغّر تلقائيًا للمزامنة السريعة</span></div></div>
-  <div class="panel store-panel" style="margin-top:15px"><div class="panel-head"><h3>🛒 المتجر الإلكتروني</h3><span class="badge" id="storeStatusBadge">موقوف</span></div><p class="muted" style="margin:-6px 0 12px;line-height:1.9">خلّي عملاءك يطلبوا بنفسهم من لينك المتجر. الأوردر بيوصلك في تاب «الطلبات الأونلاين» مع تنبيه صوتي، وتقدر تحوّله فاتورة بضغطة.</p><div class="store-help" style="margin-bottom:10px;line-height:1.9">🧩 <b>أصناف المتجر هي نفس أصناف البرنامج تلقائيًا:</b> مفيش نسخ ولا إدخال تاني. أي صنف تضيفه من «المخزون والأصناف» بيظهر في المتجر، وأي تغيير في السعر أو الصورة أو الكمية بيتحدّث فورًا. السعر المستخدم هو <b>سعر البيع</b> إلا لو كتبت «سعر المتجر». لو مش عايز صنف يظهر، شيل علامة «ظاهر في المتجر» من بيانات الصنف.</div><div class="store-help" id="storeVisibleCount" style="margin-bottom:12px">🛍️ —</div><div class="form-grid"><div class="field"><label>اسم المتجر</label><input id="storeName" maxlength="60" placeholder="Vape Zone Store"></div><div class="field"><label>لينك المتجر (Slug)</label><input id="storeSlug" maxlength="50" dir="ltr" style="text-align:left" placeholder="vape-zone-store"></div><div class="field"><label>رقم الموبايل</label><input id="storePhone" inputmode="tel" maxlength="15" placeholder="01xxxxxxxxx"></div><div class="field"><label>واتساب</label><input id="storeWhatsapp" inputmode="tel" maxlength="15" placeholder="لو مختلف عن الموبايل"></div><div class="field wide"><label>عنوان الفرع</label><input id="storeAddress" maxlength="120" placeholder="المحافظة - المنطقة - الشارع"></div><div class="field"><label>مواعيد العمل</label><input id="storeHours" maxlength="80" placeholder="يوميًا من 2 م لـ 2 ص"></div><div class="field"><label>رسوم التوصيل (ج.م)</label><input id="storeDeliveryFee" type="number" min="0" step=".01" value="0"></div><div class="field"><label>توصيل مجاني فوق (ج.م)</label><input id="storeFreeOver" type="number" min="0" step=".01" value="0"></div><div class="field"><label>أقل قيمة أوردر (ج.م)</label><input id="storeMinOrder" type="number" min="0" step=".01" value="0"></div><div class="field"><label>إلغاء تلقائي للأوردرات غير المؤكدة بعد (ساعة)</label><input id="storeAutoCancel" type="number" min="0" max="720" step="1" value="24" placeholder="24"><small class="muted" style="font-weight:700;font-size:10.5px;line-height:1.6">0 = متقفل. الافتراضي 24 ساعة.</small></div><div class="field wide"><label>مناطق التوصيل وأسعارها</label><div id="storeZones" style="display:grid;gap:7px"></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px"><button type="button" class="secondary small" id="addZoneBtn">＋ إضافة منطقة</button><span class="muted" style="font-size:11px">لو أضفت مناطق، العميل لازم يختار منطقته والسعر بيتحدد تلقائي.</span></div></div><div class="field wide"><label>ملاحظة/تعليمات التوصيل</label><input id="storeDeliveryNote" maxlength="160" placeholder="التوصيل خلال 24-48 ساعة داخل المدينة"></div><div class="field wide"><label>تعليمات الاستلام من الفرع</label><input id="storePickupNote" maxlength="160" placeholder="الاستلام من الفرع خلال ساعة من التأكيد"></div><div class="field wide"><label>إعلان أعلى المتجر (اختياري)</label><input id="storeAnnouncement" maxlength="120" placeholder="توصيل مجاني للأوردرات فوق 500 ج.م"></div><div class="field wide"><label>تعليمات الدفع (تظهر للعميل مع إنستاباي/المحفظة)</label><input id="storePaymentInfo" maxlength="140" placeholder="مثال: حوّل على إنستاباي 010xxxxxxxx ثم ارفع صورة التحويل"></div></div><div class="store-help" style="margin-top:10px">🔔 <b>تنبيه تيليجرام فوري:</b> اعمل بوت من <b>@BotFather</b> وخد الـ Token. <b>مهم جدًا:</b> افتح محادثة البوت نفسه في تليجرام وابعتله <b>/start</b> — البوت ميعرفش يبعتلك قبل كده. بعدين هات الـ Chat ID <b>بتاعك انت</b> (رقم زي 123456789) من <b>@userinfobot</b> — <b>مش</b> رقم البوت اللي في بداية التوكن. التنبيه بيتبعت مرة واحدة لكل أوردر جديد.</div><div class="form-grid"><div class="field"><label>Telegram Bot Token</label><input id="storeTgToken" dir="ltr" style="text-align:left" maxlength="120" placeholder="123456:ABC-DEF..."></div><div class="field"><label>Chat ID — رقمك انت من @userinfobot</label><input id="storeTgChat" dir="ltr" style="text-align:left" maxlength="40" placeholder="123456789"></div></div><div class="form-actions" style="margin-top:6px;align-items:center"><button type="button" class="secondary" id="testTgBtn">📨 إرسال رسالة تجربة</button><span class="muted" style="font-size:11px;line-height:1.8">لو مش عارف تجيب البيانات دي، ابعتلي وأنا أعملك الخطوات بالصور.</span></div><div class="field" style="margin-top:4px"><label>طرق الدفع</label><div style="display:flex;gap:14px;flex-wrap:wrap"><label class="compact-toggle"><input type="checkbox" data-store-pay="cod" checked> الدفع عند الاستلام</label><label class="compact-toggle"><input type="checkbox" data-store-pay="instapay"> إنستاباي</label><label class="compact-toggle"><input type="checkbox" data-store-pay="wallet"> محفظة إلكترونية</label></div></div><div class="form-actions" style="align-items:center;gap:8px"><label class="store-switch"><input type="checkbox" id="storeActive" checked> المتجر مفتوح</label><button type="button" id="saveStoreBtn">💾 حفظ ونشر المتجر</button><button type="button" class="secondary" id="copyStoreBtn">📋 نسخ لينك المتجر</button></div><div class="store-link-box"><code id="storeLink">—</code><button type="button" id="openStoreBtn">فتح ↗</button><button type="button" id="qrStoreBtn">QR</button><img class="store-qr" id="storeQr" alt="QR المتجر" hidden></div><div class="store-help">اللينك لازم يكون حروف إنجليزي صغيرة وأرقام وشرطات (-) — مثال: <b dir="ltr">vape-zone-store</b>. بعد الحفظ، شارك اللينك مع عملائك. المتجر بيشتغل 24 ساعة حتى لو البرنامج مقفول.</div></div>
+  <div class="panel store-panel" style="margin-top:15px"><div class="panel-head"><h3>🛒 المتجر الإلكتروني</h3><span class="badge" id="storeStatusBadge">موقوف</span></div><p class="muted" style="margin:-6px 0 12px;line-height:1.9">خلّي عملاءك يطلبوا بنفسهم من لينك المتجر. الأوردر بيوصلك في تاب «الطلبات الأونلاين» مع تنبيه صوتي، وتقدر تحوّله فاتورة بضغطة.</p><div class="store-help" style="margin-bottom:10px;line-height:1.9">🧩 <b>أصناف المتجر هي نفس أصناف البرنامج تلقائيًا:</b> مفيش نسخ ولا إدخال تاني. أي صنف تضيفه من «المخزون والأصناف» بيظهر في المتجر، وأي تغيير في السعر أو الصورة أو الكمية بيتحدّث فورًا. السعر المستخدم هو <b>سعر البيع</b> إلا لو كتبت «سعر المتجر». لو مش عايز صنف يظهر، شيل علامة «ظاهر في المتجر» من بيانات الصنف.</div><div class="store-help" id="storeVisibleCount" style="margin-bottom:12px">🛍️ —</div><div class="form-grid"><div class="field"><label>اسم المتجر</label><input id="storeName" maxlength="60" placeholder="Unique Candles Store"></div><div class="field"><label>لينك المتجر (Slug)</label><input id="storeSlug" maxlength="50" dir="ltr" style="text-align:left" placeholder="vape-zone-store"></div><div class="field"><label>رقم الموبايل</label><input id="storePhone" inputmode="tel" maxlength="15" placeholder="01xxxxxxxxx"></div><div class="field"><label>واتساب</label><input id="storeWhatsapp" inputmode="tel" maxlength="15" placeholder="لو مختلف عن الموبايل"></div><div class="field wide"><label>عنوان الفرع</label><input id="storeAddress" maxlength="120" placeholder="المحافظة - المنطقة - الشارع"></div><div class="field"><label>مواعيد العمل</label><input id="storeHours" maxlength="80" placeholder="يوميًا من 2 م لـ 2 ص"></div><div class="field"><label>رسوم التوصيل (ج.م)</label><input id="storeDeliveryFee" type="number" min="0" step=".01" value="0"></div><div class="field"><label>توصيل مجاني فوق (ج.م)</label><input id="storeFreeOver" type="number" min="0" step=".01" value="0"></div><div class="field"><label>أقل قيمة أوردر (ج.م)</label><input id="storeMinOrder" type="number" min="0" step=".01" value="0"></div><div class="field"><label>إلغاء تلقائي للأوردرات غير المؤكدة بعد (ساعة)</label><input id="storeAutoCancel" type="number" min="0" max="720" step="1" value="24" placeholder="24"><small class="muted" style="font-weight:700;font-size:10.5px;line-height:1.6">0 = متقفل. الافتراضي 24 ساعة.</small></div><div class="field wide"><label>مناطق التوصيل وأسعارها</label><div id="storeZones" style="display:grid;gap:7px"></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px"><button type="button" class="secondary small" id="addZoneBtn">＋ إضافة منطقة</button><span class="muted" style="font-size:11px">لو أضفت مناطق، العميل لازم يختار منطقته والسعر بيتحدد تلقائي.</span></div></div><div class="field wide"><label>ملاحظة/تعليمات التوصيل</label><input id="storeDeliveryNote" maxlength="160" placeholder="التوصيل خلال 24-48 ساعة داخل المدينة"></div><div class="field wide"><label>تعليمات الاستلام من الفرع</label><input id="storePickupNote" maxlength="160" placeholder="الاستلام من الفرع خلال ساعة من التأكيد"></div><div class="field wide"><label>إعلان أعلى المتجر (اختياري)</label><input id="storeAnnouncement" maxlength="120" placeholder="توصيل مجاني للأوردرات فوق 500 ج.م"></div><div class="field wide"><label>تعليمات الدفع (تظهر للعميل مع إنستاباي/المحفظة)</label><input id="storePaymentInfo" maxlength="140" placeholder="مثال: حوّل على إنستاباي 010xxxxxxxx ثم ارفع صورة التحويل"></div></div><div class="store-help" style="margin-top:10px">🔔 <b>تنبيه تيليجرام فوري:</b> اعمل بوت من <b>@BotFather</b> وخد الـ Token. <b>مهم جدًا:</b> افتح محادثة البوت نفسه في تليجرام وابعتله <b>/start</b> — البوت ميعرفش يبعتلك قبل كده. بعدين هات الـ Chat ID <b>بتاعك انت</b> (رقم زي 123456789) من <b>@userinfobot</b> — <b>مش</b> رقم البوت اللي في بداية التوكن. التنبيه بيتبعت مرة واحدة لكل أوردر جديد.</div><div class="form-grid"><div class="field"><label>Telegram Bot Token</label><input id="storeTgToken" dir="ltr" style="text-align:left" maxlength="120" placeholder="123456:ABC-DEF..."></div><div class="field"><label>Chat ID — رقمك انت من @userinfobot</label><input id="storeTgChat" dir="ltr" style="text-align:left" maxlength="40" placeholder="123456789"></div></div><div class="form-actions" style="margin-top:6px;align-items:center"><button type="button" class="secondary" id="testTgBtn">📨 إرسال رسالة تجربة</button><span class="muted" style="font-size:11px;line-height:1.8">لو مش عارف تجيب البيانات دي، ابعتلي وأنا أعملك الخطوات بالصور.</span></div><div class="field" style="margin-top:4px"><label>طرق الدفع</label><div style="display:flex;gap:14px;flex-wrap:wrap"><label class="compact-toggle"><input type="checkbox" data-store-pay="cod" checked> الدفع عند الاستلام</label><label class="compact-toggle"><input type="checkbox" data-store-pay="instapay"> إنستاباي</label><label class="compact-toggle"><input type="checkbox" data-store-pay="wallet"> محفظة إلكترونية</label></div></div><div class="form-actions" style="align-items:center;gap:8px"><label class="store-switch"><input type="checkbox" id="storeActive" checked> المتجر مفتوح</label><button type="button" id="saveStoreBtn">💾 حفظ ونشر المتجر</button><button type="button" class="secondary" id="copyStoreBtn">📋 نسخ لينك المتجر</button></div><div class="store-link-box"><code id="storeLink">—</code><button type="button" id="openStoreBtn">فتح ↗</button><button type="button" id="qrStoreBtn">QR</button><img class="store-qr" id="storeQr" alt="QR المتجر" hidden></div><div class="store-help">اللينك لازم يكون حروف إنجليزي صغيرة وأرقام وشرطات (-) — مثال: <b dir="ltr">vape-zone-store</b>. بعد الحفظ، شارك اللينك مع عملائك. المتجر بيشتغل 24 ساعة حتى لو البرنامج مقفول.</div></div>
   <div class="panel" style="margin-top:15px"><h3>أدوات الكاشير</h3><p class="muted" style="margin:-6px 0 12px;line-height:1.8">مرتجع / استبدال، العملاء والحساب الآجل، والجرد الفعلي وتسوية الفروقات.</p><div class="form-actions"><button class="secondary" type="button" onclick="openReturnModal()">↩️ مرتجع / استبدال</button><button class="secondary" type="button" onclick="openCustomersModal()">👥 العملاء والحساب الآجل</button><button class="secondary" type="button" onclick="openCountModal()">📋 جرد فعلي وتسوية الفروقات</button><button class="secondary" type="button" onclick="openIntegrity()">🩺 فحص سلامة البيانات</button></div></div>
   <div class="panel" style="margin-top:15px"><h3>مظهر البرنامج</h3><p class="muted" style="margin:-6px 0 12px;line-height:1.8">اختار الوضع اللي يريحك. الاختيار بيتحفظ على الجهاز ده، وتقدر تغيّره في أي وقت.</p><div style="margin-bottom:10px"><label class="compact-toggle"><input type="checkbox" id="compactToggle"> وضع مضغوط (أصناف أصغر على الشاشة)</label></div><div style="margin-bottom:10px"><label class="compact-toggle"><input type="checkbox" id="bgToggle"> خلفية الصورة (blur + حركة خفيفة)</label></div><div class="theme-grid">
     <button type="button" class="theme-option" data-theme-option="light"><span class="tp"><span class="tp-main" style="background:#f3f5f9"></span><span class="tp-side" style="background:#ffffff"></span><span class="tp-dot" style="background:#0e7a5a"></span></span><b>☀️ فاتح</b><small>أبيض مريح للنهار</small></button>
@@ -568,8 +568,8 @@ tbody tr:nth-child(10){animation-delay:.27s}
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});}</script>
 <div class="gate" id="gate">
   <div class="gate-card">
-    <div class="gate-logo"><img src="logo.png" alt="Vape Zone"></div>
-    <h2>Vape Zone</h2>
+    <div class="gate-logo"><img src="logo.jpg" alt="Unique Candles"></div>
+    <h2>Unique Candles</h2>
     <p class="gate-sub" id="gateSub">سجّل دخولك عشان بيانات المحل تتزامن بين كل أجهزتك.</p>
     <form id="loginForm">
       <div class="field"><label>البريد الإلكتروني</label><input id="authEmail" type="email" required autocomplete="email" placeholder="example@gmail.com" dir="ltr"></div>
@@ -586,14 +586,14 @@ tbody tr:nth-child(10){animation-delay:.27s}
 </dialog>
 <script>
 (() => {
-const KEY='vapestock_local_v1';
-const THEME_KEY='vapestock_theme_v1';
-const PRODUCTS_VIEW_KEY='vapestock_products_view';
-const SNAP_KEY='vapestock_snapshots_v1';
-const AUDIT_KEY='vapestock_audit_v1';
+const KEY='ucandles_local_v1';
+const THEME_KEY='ucandles_theme_v1';
+const PRODUCTS_VIEW_KEY='ucandles_products_view';
+const SNAP_KEY='ucandles_snapshots_v1';
+const AUDIT_KEY='ucandles_audit_v1';
 const AUDIT_MAX=500;
-const LAST_BACKUP_KEY='vapestock_last_backup_v1';
-const BACKUP_SNOOZE_KEY='vapestock_backup_snooze_v1';
+const LAST_BACKUP_KEY='ucandles_last_backup_v1';
+const BACKUP_SNOOZE_KEY='ucandles_backup_snooze_v1';
 const SNAP_MAX=5;
 const SNAP_MAX_BYTES=1500000;
 const SNAP_TOTAL_MAX=2200000;
@@ -601,23 +601,23 @@ const SNAP_BUDGET=3800000;
 const SNAP_EVERY_HOURS=6;
 const BACKUP_REMIND_DAYS=7;
 const THEMES=['light','dark','navy'];
-const LEGACY_SHOP_ID='vape-zone-main';
+const LEGACY_SHOP_ID='unique-candles-main';
 let SHOP_ID='';
 const SB_URL='https://aibymrcfyazbvejpzwyg.supabase.co';
 const SB_ANON='sb_publishable_WIWODQq2vpJANTn865Hlcw_ZNCtSyhB';
 const categories=['أجهزة فيب','بودات وكويلات','ليكويد','سجاير','تبغ ومعسل','إكسسوارات','أخرى'];
 const navItems=[['easy','✅','الوضع السهل'],['dashboard','▦','لوحة التحكم'],['products','▣','المخزون والأصناف'],['sale','＋','نقطة البيع'],['orders','🧾','الطلبات الأونلاين'],['purchases','⇧','المشتريات'],['reports','▤','التقارير'],['settings','⚙','الإعدادات']];
-let data={products:[],sales:[],moves:[],settings:{shopName:'Vape Zone'},nextId:1};
+let data={products:[],sales:[],moves:[],settings:{shopName:'Unique Candles'},nextId:1};
 let cart=[];
 let productsView='table',saleCategory='',pendingImage='',imageBusy=false,imageToken=0,compactMode=false,bgPhotoOn=true,holdBills=[],holdIndex=null,lastSaleSnapshot=null,barcodeScanner=null,customers=[],currentCustomer=null,returns=[],counts=[],audit=[];
 try{productsView=localStorage.getItem(PRODUCTS_VIEW_KEY)==='grid'?'grid':'table'}catch(e){}
-try{compactMode=localStorage.getItem('vapestock_compact_v1')==='1'}catch(e){}
-try{bgPhotoOn=localStorage.getItem('vapestock_bgphoto_v1')!=='0'}catch(e){}
-try{holdBills=JSON.parse(localStorage.getItem('vapestock_hold_v1')||'[]')}catch(e){}
-try{lastSaleSnapshot=JSON.parse(localStorage.getItem('vapestock_last_sale_v1')||'null')}catch(e){}
-try{customers=JSON.parse(localStorage.getItem('vapestock_customers_v1')||'[]')}catch(e){}
-try{returns=JSON.parse(localStorage.getItem('vapestock_returns_v1')||'[]')}catch(e){}
-try{counts=JSON.parse(localStorage.getItem('vapestock_counts_v1')||'[]')}catch(e){}
+try{compactMode=localStorage.getItem('ucandles_compact_v1')==='1'}catch(e){}
+try{bgPhotoOn=localStorage.getItem('ucandles_bgphoto_v1')!=='0'}catch(e){}
+try{holdBills=JSON.parse(localStorage.getItem('ucandles_hold_v1')||'[]')}catch(e){}
+try{lastSaleSnapshot=JSON.parse(localStorage.getItem('ucandles_last_sale_v1')||'null')}catch(e){}
+try{customers=JSON.parse(localStorage.getItem('ucandles_customers_v1')||'[]')}catch(e){}
+try{returns=JSON.parse(localStorage.getItem('ucandles_returns_v1')||'[]')}catch(e){}
+try{counts=JSON.parse(localStorage.getItem('ucandles_counts_v1')||'[]')}catch(e){}
 try{audit=JSON.parse(localStorage.getItem(AUDIT_KEY)||'[]')}catch(e){}
 if(!Array.isArray(audit))audit=[];
 const CAT_EMOJI={'أجهزة فيب':'💨','بودات وكويلات':'🔧','ليكويد':'🧴','سجاير':'🚬','تبغ ومعسل':'🍂','إكسسوارات':'⚙️','أخرى':'📦'};
@@ -845,11 +845,11 @@ function stockValueAtPrice(){return data.products.reduce((s,p)=>s+(Number(p.qty)
 function activeSales(){return data.sales.filter(s=>!s.voided)}
 function allSales(){return activeSales().reduce((s,x)=>s+(Number(x.total)||0),0)}
 function allProfit(){return activeSales().reduce((s,x)=>s+(Number(x.profit)||0),0)}
-function saveHold(){try{localStorage.setItem('vapestock_hold_v1',JSON.stringify(holdBills))}catch(e){}}
-function saveCustomers(){try{localStorage.setItem('vapestock_customers_v1',JSON.stringify(customers))}catch(e){}}
-function saveReturns(){try{localStorage.setItem('vapestock_returns_v1',JSON.stringify(returns))}catch(e){}}
-function saveCounts(){try{localStorage.setItem('vapestock_counts_v1',JSON.stringify(counts))}catch(e){}}
-function saveLastSale(){try{localStorage.setItem('vapestock_last_sale_v1',JSON.stringify(lastSaleSnapshot))}catch(e){}}
+function saveHold(){try{localStorage.setItem('ucandles_hold_v1',JSON.stringify(holdBills))}catch(e){}}
+function saveCustomers(){try{localStorage.setItem('ucandles_customers_v1',JSON.stringify(customers))}catch(e){}}
+function saveReturns(){try{localStorage.setItem('ucandles_returns_v1',JSON.stringify(returns))}catch(e){}}
+function saveCounts(){try{localStorage.setItem('ucandles_counts_v1',JSON.stringify(counts))}catch(e){}}
+function saveLastSale(){try{localStorage.setItem('ucandles_last_sale_v1',JSON.stringify(lastSaleSnapshot))}catch(e){}}
 function sizeText(n){n=Number(n)||0;if(n<1024)return `${n} بايت`;if(n<1048576)return `${(n/1024).toFixed(1)} كيلو`;return `${(n/1048576).toFixed(2)} ميجا`}
 function whenText(iso){const d=new Date(iso);return isNaN(d.getTime())?'—':d.toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})}
 function getSnapshots(){try{const a=JSON.parse(localStorage.getItem(SNAP_KEY)||'[]');if(!Array.isArray(a))return[];return a.filter(s=>s&&s.payload&&Array.isArray(s.payload.products))}catch(e){return[]}}
@@ -923,7 +923,7 @@ window.doRestoreSnapshot=function(id){
   closeRestorePreview();
   takeSnapshot('قبل الاستعادة',true);
   const p=s.payload||{};
-  data={products:Array.isArray(p.products)?p.products:[],sales:Array.isArray(p.sales)?p.sales:[],moves:Array.isArray(p.moves)?p.moves:[],settings:{shopName:'Vape Zone',...(p.settings||{})},nextId:Number(p.nextId)||1};
+  data={products:Array.isArray(p.products)?p.products:[],sales:Array.isArray(p.sales)?p.sales:[],moves:Array.isArray(p.moves)?p.moves:[],settings:{shopName:'Unique Candles',...(p.settings||{})},nextId:Number(p.nextId)||1};
   customers=Array.isArray(p.customers)?p.customers:[];
   returns=Array.isArray(p.returns)?p.returns:[];
   counts=Array.isArray(p.counts)?p.counts:[];
@@ -938,7 +938,7 @@ window.doRestoreSnapshot=function(id){
 window.downloadSnapshot=function(id){
   const s=snapshotById(id);if(!s){toast('النسخة غير موجودة');return}
   const p=s.payload||{};
-  download(`Vape Zone-snapshot-${String(s.at||new Date().toISOString()).slice(0,10)}.json`,JSON.stringify({...p,exportedAt:new Date().toISOString(),snapshotAt:s.at,reason:s.reason,format:'Vape Zone backup v1'},null,2),'application/json');
+  download(`Unique Candles-snapshot-${String(s.at||new Date().toISOString()).slice(0,10)}.json`,JSON.stringify({...p,exportedAt:new Date().toISOString(),snapshotAt:s.at,reason:s.reason,format:'Unique Candles backup v1'},null,2),'application/json');
   toast('تم تجهيز ملف النسخة');
 }
 window.deleteSnapshot=function(id){
@@ -952,7 +952,7 @@ window.downloadBackupNow=()=>exportBackup();
 window.snoozeBackup=()=>{try{localStorage.setItem(BACKUP_SNOOZE_KEY,today())}catch(e){}renderBackupReminder();toast('هنفكرك تاني بكرة')};
 function applyCompact(){document.body.classList.toggle('compact',compactMode)}
 function applyBgPhoto(){const on=!!bgPhotoOn;for(const id of ['bgPhoto','bgScrim']){const el=$(id);if(el)el.classList.toggle('on',on)}}
-function setBgPhoto(v){bgPhotoOn=!!v;try{localStorage.setItem('vapestock_bgphoto_v1',bgPhotoOn?'1':'0')}catch(e){}applyBgPhoto();document.querySelectorAll('#bgToggle').forEach(el=>{el.checked=bgPhotoOn});toast(bgPhotoOn?'تم تفعيل خلفية الصورة':'تم إيقاف خلفية الصورة')}
+function setBgPhoto(v){bgPhotoOn=!!v;try{localStorage.setItem('ucandles_bgphoto_v1',bgPhotoOn?'1':'0')}catch(e){}applyBgPhoto();document.querySelectorAll('#bgToggle').forEach(el=>{el.checked=bgPhotoOn});toast(bgPhotoOn?'تم تفعيل خلفية الصورة':'تم إيقاف خلفية الصورة')}
 const NAV_ICONS={
  easy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>',
  dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>',
@@ -1284,7 +1284,7 @@ window.openProductsImport=function(){$('productsImportBtn')?.blur();$('productsI
 window.downloadProductsImportTemplate=function(){
  const rows=[['الاسم','الكود','القسم','الكمية','سعر الشراء','سعر البيع','حد التنبيه'],['ليكويد مانجو 30ml','MNG30','ليكويد',12,40,70,3],['بود شحن 20W','POD20','أجهزة فيب',5,300,450,2]];
  const csv='\uFEFF'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
- download('Vape Zone-قالب-استيراد-الأصناف.csv',csv,'text/csv;charset=utf-8');
+ download('Unique Candles-قالب-استيراد-الأصناف.csv',csv,'text/csv;charset=utf-8');
 }
 window.openImportProductsPreview=function(){
  const x=pendingProductImport;if(!x)return;
@@ -2315,27 +2315,27 @@ window.openCustomerStatement=function(id){
 window.closeCustomerStatement=function(){$('custStatementModal')?.remove()}
 function applyTheme(t,notify){if(!THEMES.includes(t))t='dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem(THEME_KEY,t)}catch(e){}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='light'?'#f3f5f9':t==='navy'?'#0d1119':'#000000');document.querySelectorAll('[data-theme-option]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-theme-option')===t));if(notify)toast(t==='light'?'تم تفعيل الوضع الفاتح ☀️':t==='navy'?'تم تفعيل الوضع الكحلي 🔵':'تم تفعيل الوضع الأسود ⚫')}
 document.querySelectorAll('[data-theme-option]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.getAttribute('data-theme-option'),true)));
-function setCompact(v){compactMode=!!v;try{localStorage.setItem('vapestock_compact_v1',compactMode?'1':'0')}catch(e){}applyCompact();document.querySelectorAll('#compactToggle,#compactToggleSet').forEach(el=>{el.checked=compactMode});toast(compactMode?'تم تفعيل الوضع المضغوط':'تم إيقاف الوضع المضغوط')}
+function setCompact(v){compactMode=!!v;try{localStorage.setItem('ucandles_compact_v1',compactMode?'1':'0')}catch(e){}applyCompact();document.querySelectorAll('#compactToggle,#compactToggleSet').forEach(el=>{el.checked=compactMode});toast(compactMode?'تم تفعيل الوضع المضغوط':'تم إيقاف الوضع المضغوط')}
 function bindCompactToggle(){document.querySelectorAll('#compactToggle,#compactToggleSet').forEach(el=>{el.checked=compactMode;el.onchange=()=>setCompact(el.checked)});const bgl=$('bgToggle');if(bgl){bgl.checked=bgPhotoOn;bgl.onchange=()=>setBgPhoto(bgl.checked)}}
 function renderSettings(){bindCompactToggle();$('shopName').value=data.settings.shopName||'';applyTheme(localStorage.getItem(THEME_KEY)||document.documentElement.getAttribute('data-theme')||'dark');const bytes=JSON.stringify(payloadOf(data)).length,mb=bytes/1048576;$('dataSize').textContent=mb<0.1?(Math.max(1,Math.round(bytes/1024))+' كيلو'):(mb.toFixed(2)+' ميجا');$('dataSize').style.color=mb>0.8?'var(--yellow)':'';$('imgCount').textContent=data.products.filter(p=>p.img).length;const hint=$('dataHint');if(hint){hint.textContent=mb>0.8?'البيانات قربت من حد المزامنة (1 ميجا) — قلل عدد الصور أو صدّر نسخة احتياطية':'الصور بتتصغّر تلقائيًا للمزامنة السريعة';hint.style.color=mb>0.8?'var(--yellow)':''}renderSnapshots();renderStoreSettings()}
-$('settingsForm').addEventListener('submit',e=>{e.preventDefault();data.settings.shopName=$('shopName').value.trim()||'Vape Zone';save();toast('تم حفظ الإعدادات')});
+$('settingsForm').addEventListener('submit',e=>{e.preventDefault();data.settings.shopName=$('shopName').value.trim()||'Unique Candles';save();toast('تم حفظ الإعدادات')});
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function csvText(rows){return '\uFEFF'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n')}
 function exportSalesCsv(){
  const rows=[['الفاتورة','التاريخ','اليوم','الحالة','طريقة الدفع','القناة','كود الأوردر','العميل','الأصناف','العدد','قبل الخصم','الخصم','التوصيل','الإجمالي','المكسب','المدفوع','الباقي','عدد التعديلات','آخر تعديل','سبب الإلغاء']];
  for(const s of periodSales())rows.push([s.id,s.date,saleDay(s),s.voided?'ملغية':'سارية',s.method==='credit'?'آجل':'نقدي',s.channel==='store'?'أونلاين':'المحل',s.orderCode||'',s.customer?s.customer.name:'',(s.items||[]).map(it=>`${it.name} ×${Number(it.qty)||0}`).join(' | '),(s.items||[]).reduce((n,x)=>n+(Number(x.qty)||0),0),s.subtotal,s.discount,Number(s.deliveryFee)||0,s.total,s.profit,s.paid,s.change,Number(s.editCount)||((s.edits&&s.edits.length)||0),s.editedAt||'',s.voidReason||'']);
- download(`Vape Zone-sales-${today()}.csv`,csvText(rows),'text/csv;charset=utf-8');
+ download(`Unique Candles-sales-${today()}.csv`,csvText(rows),'text/csv;charset=utf-8');
 }
 function exportMovesCsv(){
  const rows=[['التاريخ','اليوم','الحركة','الصنف','الكمية','ملاحظة'],...data.moves.filter(m=>!m.deleted).map(m=>[m.date,m.day||'',m.type,m.name,m.qty,m.note||''])];
- download(`Vape Zone-moves-${today()}.csv`,csvText(rows),'text/csv;charset=utf-8');
+ download(`Unique Candles-moves-${today()}.csv`,csvText(rows),'text/csv;charset=utf-8');
 }
 function exportAuditCsv(){
  const rows=[['التاريخ','اليوم','النوع','التفاصيل'],...audit.map(a=>[a.at,a.day||'',a.type||'',a.text||''])];
- download(`Vape Zone-audit-${today()}.csv`,csvText(rows),'text/csv;charset=utf-8');
+ download(`Unique Candles-audit-${today()}.csv`,csvText(rows),'text/csv;charset=utf-8');
 }
-function exportBackup(){download(`Vape Zone-backup-${today()}.json`,JSON.stringify({...data,customers,returns,counts,holdBills,audit,exportedAt:new Date().toISOString(),format:'Vape Zone backup v1'},null,2),'application/json');try{localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()))}catch(e){}renderSnapshots();toast('تم تجهيز ملف النسخة الاحتياطية')}
-function importBackup(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!x||!Array.isArray(x.products)||!Array.isArray(x.sales)||!Array.isArray(x.moves)||!x.settings)throw new Error('bad');pendingImportPayload=x;openImportPreview(x)}catch(e){toast('الملف غير صالح أو ليس نسخة من Vape Zone')}};reader.readAsText(file)}
+function exportBackup(){download(`Unique Candles-backup-${today()}.json`,JSON.stringify({...data,customers,returns,counts,holdBills,audit,exportedAt:new Date().toISOString(),format:'Unique Candles backup v1'},null,2),'application/json');try{localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()))}catch(e){}renderSnapshots();toast('تم تجهيز ملف النسخة الاحتياطية')}
+function importBackup(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!x||!Array.isArray(x.products)||!Array.isArray(x.sales)||!Array.isArray(x.moves)||!x.settings)throw new Error('bad');pendingImportPayload=x;openImportPreview(x)}catch(e){toast('الملف غير صالح أو ليس نسخة من Unique Candles')}};reader.readAsText(file)}
 window.openImportPreview=function(x){
  $('importPreviewModal')?.remove();
  const count=a=>Array.isArray(a)?a.length:0;
@@ -2350,7 +2350,7 @@ window.doImportBackup=function(){
  closeImportPreview();
  takeSnapshot('قبل الاستعادة من ملف',true);
  const keepStore=(data.settings&&data.settings.store)||null;
- data={products:x.products,sales:x.sales,moves:x.moves,settings:{shopName:x.settings.shopName||'Vape Zone',...(x.settings||{}),...(!(x.settings&&x.settings.store)&&keepStore?{store:keepStore}:{})},nextId:Number(x.nextId)||1};
+ data={products:x.products,sales:x.sales,moves:x.moves,settings:{shopName:x.settings.shopName||'Unique Candles',...(x.settings||{}),...(!(x.settings&&x.settings.store)&&keepStore?{store:keepStore}:{})},nextId:Number(x.nextId)||1};
  if(Array.isArray(x.customers)){customers=x.customers;saveCustomers()}
  if(Array.isArray(x.returns)){returns=x.returns;saveReturns()}
  if(Array.isArray(x.counts)){counts=x.counts;saveCounts()}
@@ -2362,7 +2362,7 @@ window.doImportBackup=function(){
  save();renderAll();showView('dashboard');syncStoreSlug();toast('تمت استعادة النسخة بنجاح');
 }
 $('exportBtn').onclick=exportBackup;$('exportSettings').onclick=exportBackup;$('snapNowBtn').onclick=()=>takeSnapshot('يدوي',false);$('snapDownloadBtn').onclick=exportBackup;$('importBtn').onclick=$('importSettings').onclick=()=>$('importFile').click();$('importFile').addEventListener('change',e=>{importBackup(e.target.files[0]);e.target.value=''});
-$('csvBtn').onclick=()=>{const rows=[['الاسم','الكود','القسم','الكمية','سعر الشراء','سعر البيع','حد التنبيه'],...data.products.map(p=>[p.name,p.code,p.category,p.qty,p.cost,p.price,p.min])];const csv='\uFEFF'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');download(`Vape Zone-products-${today()}.csv`,csv,'text/csv;charset=utf-8')};
+$('csvBtn').onclick=()=>{const rows=[['الاسم','الكود','القسم','الكمية','سعر الشراء','سعر البيع','حد التنبيه'],...data.products.map(p=>[p.name,p.code,p.category,p.qty,p.cost,p.price,p.min])];const csv='\uFEFF'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');download(`Unique Candles-products-${today()}.csv`,csv,'text/csv;charset=utf-8')};
 const bindReportFilters=()=>{
  if($('reportPeriod'))$('reportPeriod').onchange=()=>{reportPeriod=$('reportPeriod').value;renderReports()};
  if($('reportFrom'))$('reportFrom').onchange=()=>{reportFrom=$('reportFrom').value;renderReports()};
@@ -2377,7 +2377,7 @@ const bindReportFilters=()=>{
 bindReportFilters();
 $('clearSalesBtn').onclick=()=>{if(!confirm('مسح سجل المبيعات فقط؟ لن يرجع المخزون تلقائيًا.'))return;takeSnapshot('قبل مسح سجل المبيعات',true);const n=data.sales.length;data.sales=[];forceLocal=true;logAudit('مسح المبيعات',`مسح سجل المبيعات (${n} فاتورة)`);save();renderReports();toast('تم مسح سجل المبيعات')};
 $('clearMovesBtn').onclick=()=>{if(!confirm('مسح سجل حركات المخزون؟'))return;takeSnapshot('قبل مسح سجل الحركات',true);const n=data.moves.length;data.moves=[];forceLocal=true;logAudit('مسح الحركات',`مسح سجل حركات المخزون (${n} حركة)`);save();renderReports();toast('تم مسح سجل الحركات')};
-$('resetBtn').onclick=async()=>{if(!confirm('تحذير: سيتم حذف كل الأصناف والمبيعات والحركات نهائيًا من كل الأجهزة. هل أنت متأكد؟'))return;if(!confirm('تأكيد أخير: صدّرت نسخة احتياطية أو متأكد أنك لا تحتاج البيانات؟'))return;takeSnapshot('قبل إعادة ضبط البيانات',true);data={products:[],sales:[],moves:[],settings:{shopName:'Vape Zone'},nextId:1};cart=[];holdBills=[];customers=[];returns=[];counts=[];saveCustomers();saveReturns();saveCounts();try{localStorage.removeItem('vapestock_hold_v1');localStorage.removeItem('vapestock_customers_v1')}catch(e){}dirtyProducts.clear();forceLocal=true;logAudit('إعادة ضبط', 'تم حذف كل البيانات وإعادة ضبط البرنامج');if(sb&&cloudReady&&SHOP_ID){try{await sb.from('store_slugs').delete().eq('shop_id',SHOP_ID)}catch(e){}}save();renderAll();showView('dashboard');toast('تمت إعادة ضبط البرنامج')};
+$('resetBtn').onclick=async()=>{if(!confirm('تحذير: سيتم حذف كل الأصناف والمبيعات والحركات نهائيًا من كل الأجهزة. هل أنت متأكد؟'))return;if(!confirm('تأكيد أخير: صدّرت نسخة احتياطية أو متأكد أنك لا تحتاج البيانات؟'))return;takeSnapshot('قبل إعادة ضبط البيانات',true);data={products:[],sales:[],moves:[],settings:{shopName:'Unique Candles'},nextId:1};cart=[];holdBills=[];customers=[];returns=[];counts=[];saveCustomers();saveReturns();saveCounts();try{localStorage.removeItem('ucandles_hold_v1');localStorage.removeItem('ucandles_customers_v1')}catch(e){}dirtyProducts.clear();forceLocal=true;logAudit('إعادة ضبط', 'تم حذف كل البيانات وإعادة ضبط البرنامج');if(sb&&cloudReady&&SHOP_ID){try{await sb.from('store_slugs').delete().eq('shop_id',SHOP_ID)}catch(e){}}save();renderAll();showView('dashboard');toast('تمت إعادة ضبط البرنامج')};
 /* ============================================================
    المتجر الإلكتروني + الطلبات الأونلاين
    ============================================================ */
@@ -2397,7 +2397,7 @@ function storeCfg(){
   const s=(data.settings&&data.settings.store)||{};
   return {
     slug:String(s.slug||'').toLowerCase(),
-    name:s.name||data.settings.shopName||'Vape Zone Store',
+    name:s.name||data.settings.shopName||'Unique Candles Store',
     active:s.active!==false,
     phone:s.phone||'',
     whatsapp:s.whatsapp||'',
@@ -2490,7 +2490,7 @@ async function saveStoreSettings(){
   if(!slug||slug.length<3){toast('لينك المتجر لازم 3 حروف على الأقل (a-z 0-9 -)');return}
   const cfg={
     slug,
-    name:$('storeName').value.trim()||data.settings.shopName||'Vape Zone Store',
+    name:$('storeName').value.trim()||data.settings.shopName||'Unique Candles Store',
     active:$('storeActive').checked,
     phone:$('storePhone').value.trim(),
     whatsapp:$('storeWhatsapp').value.trim(),
@@ -2566,7 +2566,7 @@ function digits(v){return String(v==null?'':v).replace(/[^0-9]/g,'')}
 function updateOrderBadge(){
   const n=orders.filter(o=>o.status==='new').length;
   document.querySelectorAll('[data-order-badge]').forEach(b=>{b.hidden=n<=0;b.textContent=n>99?'99+':String(n)});
-  try{document.title=n>0?`(${n}) Vape Zone — جرد ومبيعات (أونلاين)`:'Vape Zone — جرد ومبيعات (أونلاين)';}catch(e){}
+  try{document.title=n>0?`(${n}) Unique Candles — جرد ومبيعات (أونلاين)`:'Unique Candles — جرد ومبيعات (أونلاين)';}catch(e){}
 }
 let expireOrdersAt=0;
 function maybeExpireOrders(){
@@ -2672,7 +2672,7 @@ function orderWaText(o){
   const st=ORDER_STATUS[o.status]||{t:''};
   const items=Array.isArray(o.items)?o.items:[];
   const slug=storeCfg().slug;
-  const lines=[`أهلاً ${c.name||''} 👋`,`بخصوص أوردرك ${o.code} من ${storeCfg().name||'Vape Zone Store'}`,`الحالة: ${st.t||o.status}`];
+  const lines=[`أهلاً ${c.name||''} 👋`,`بخصوص أوردرك ${o.code} من ${storeCfg().name||'Unique Candles Store'}`,`الحالة: ${st.t||o.status}`];
   if(o.total!=null)lines.push(`الإجمالي: ${money(o.total)}`);
   if(items.length)lines.push('الطلب: '+items.map(it=>`${it.name}${it.variant?' ('+it.variant+')':''} ×${Number(it.qty)||0}`).join('، '));
   if(o.fulfillment==='pickup')lines.push('الاستلام من الفرع 🏬');
@@ -2950,7 +2950,7 @@ function orderSlipHTML(o){
     .sign div{flex:1;border-top:1px solid #111;padding-top:6px;text-align:center}
     @media print{body{padding:0}.noprint{display:none}}
   </style></head><body><div class="wrap">
-    <div class="top"><div><h1>${esc(s.name||'Vape Zone Store')}</h1><div class="muted">${esc(s.address||'')}${s.phone?' · '+esc(s.phone):''}${s.hours?'<br>'+esc(s.hours):''}</div></div><div style="text-align:left"><div class="code">${esc(o.code)}</div><div class="muted">${esc(date)}</div><div class="muted">${esc(st.t)}</div></div></div>
+    <div class="top"><div><h1>${esc(s.name||'Unique Candles Store')}</h1><div class="muted">${esc(s.address||'')}${s.phone?' · '+esc(s.phone):''}${s.hours?'<br>'+esc(s.hours):''}</div></div><div style="text-align:left"><div class="code">${esc(o.code)}</div><div class="muted">${esc(date)}</div><div class="muted">${esc(st.t)}</div></div></div>
     <div class="box"><b>العميل:</b> ${esc(c.name||'—')}<br><b>الموبايل:</b> <span dir="ltr">${esc(c.phone||'—')}</span><br><b>النوع:</b> ${o.fulfillment==='pickup'?'استلام من الفرع':'توصيل'}<br>${o.fulfillment==='pickup'?'':`<b>المنطقة:</b> ${esc(c.zone||c.area||'—')}<br><b>العنوان:</b> ${esc(c.address||'—')}<br>`}<b>الدفع:</b> ${esc(pay)}${o.payment_ref?`<br><b>رقم العملية:</b> <span dir="ltr">${esc(o.payment_ref)}</span>`:''}</div>
     <table><thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${items.map(it=>`<tr><td>${esc(it.name)}${it.variant?`<br><small>${esc(it.variant)}</small>`:''}</td><td>${Number(it.qty)||0}</td><td>${money(it.price)}</td><td>${money(it.subtotal)}</td></tr>`).join('')}</tbody></table>
     <div class="tot"><span>إجمالي الأصناف</span><b>${money(sub)}</b></div>
@@ -3029,7 +3029,7 @@ window.testTelegram=async function(){
     if(botId&&botId===chat){toast('الرقم اللي حاطه في Chat ID هو بتاع البوت نفسه — افتح @userinfobot في تليجرام وابعتله /start، هيرد عليك برقمك انت، اكتبه مكان ده',8000);return}
     r=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({chat_id:chat,text:`✅ تجربة ناجحة من ${s.name||'Vape Zone Store'}\nهتوصلك تنبيهات الأوردرات هنا.`})
+      body:JSON.stringify({chat_id:chat,text:`✅ تجربة ناجحة من ${s.name||'Unique Candles Store'}\nهتوصلك تنبيهات الأوردرات هنا.`})
     });
     j=await r.json().catch(()=>null);
     if(j&&j.ok)toast(`تم إرسال رسالة التجربة ✅ من ${botName}`);
@@ -3307,7 +3307,7 @@ document.addEventListener('click',()=>{try{if(window.__vzAudio&&window.__vzAudio
 function renderAll(){renderDashboard();renderEasy();renderProducts();renderSale();renderPurchases();renderReports();renderOrders();updateOrderBadge();renderSettings()}
 function gateMsg(text,kind){const el=$('gateMsg');el.textContent=text||'';el.className='gate-msg'+(kind?` ${kind}`:'')}
 function syncStatus(text){const el=$('accountInfo');if(el)el.textContent=text}
-function applyData(d){data={products:d.products||[],sales:d.sales||[],moves:d.moves||[],settings:{shopName:'Vape Zone',...(d.settings||{})},nextId:Number(d.nextId)||1};if(Array.isArray(d.customers)){customers=d.customers;saveCustomers()}if(Array.isArray(d.audit)){audit=d.audit;saveAudit()}cart=cart.filter(x=>product(x.id))}
+function applyData(d){data={products:d.products||[],sales:d.sales||[],moves:d.moves||[],settings:{shopName:'Unique Candles',...(d.settings||{})},nextId:Number(d.nextId)||1};if(Array.isArray(d.customers)){customers=d.customers;saveCustomers()}if(Array.isArray(d.audit)){audit=d.audit;saveAudit()}cart=cart.filter(x=>product(x.id))}
 function mergeProducts(localArr,remoteArr){const rm=new Map(),lm=new Map();for(const p of(remoteArr||[]))rm.set(String(p.id),p);for(const p of(localArr||[]))lm.set(String(p.id),p);const out=[];for(const id of new Set([...rm.keys(),...lm.keys()])){if(dirtyProducts.has(id)){const l=lm.get(id);if(l)out.push(l)}else{const r=rm.get(id);if(r)out.push(r)}}return out}
 function mergeSales(remoteArr,localArr){const m=new Map();for(const x of(remoteArr||[]))m.set(String(x.id),x);for(const x of(localArr||[])){const k=String(x.id),cur=m.get(k);if(!cur){m.set(k,x);continue}const ru=Number(cur.updTs)||0,lu=Number(x.updTs)||0;if(lu!==ru){if(lu>ru)m.set(k,x);continue}const rt=Number(cur.editedTs)||0,lt=Number(x.editedTs)||0,rc=Number(cur.editCount)||((cur.edits&&cur.edits.length)||0),lc=Number(x.editCount)||((x.edits&&x.edits.length)||0);if(lt>rt||(lt===rt&&lc>rc))m.set(k,x)}return[...m.values()]}
 function mergeAudit(remoteArr,localArr){const m=new Map();for(const x of(remoteArr||[]))m.set(String(x.id),x);for(const x of(localArr||[]))m.set(String(x.id),x);return[...m.values()].sort((a,b)=>(Number(a.ts)||0)-(Number(b.ts)||0)).slice(-AUDIT_MAX)}
@@ -3317,7 +3317,7 @@ async function ensureShopRow(){const{data:own,error}=await sb.from('shops').sele
 async function fetchCloud(notify){if(!sb||!cloudReady||!SHOP_ID)return;try{const{data:r,error}=await sb.from('shops').select('rev,data').eq('id',SHOP_ID).maybeSingle();if(error)throw error;await applyRemote(r,notify)}catch(e){if(notify)toast('تعذر تحميل البيانات من السحابة. راجع الاتصال.')}}
 function subscribeCloud(){if(!sb||!cloudReady)return;try{sb.getChannels().forEach(c=>sb.removeChannel(c));sb.channel('shops-sync').on('postgres_changes',{event:'*',schema:'public',table:'shops',filter:`id=eq.${SHOP_ID}`},p=>{const row=p.new;if(!row)return;clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>applyRemote(row,'تم تحديث البيانات من جهاز آخر'),350)}).subscribe(s=>{if(s==='SUBSCRIBED')syncStatus('متزامن مع السحابة');else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')syncStatus('الاتصال متعثر — إعادة محاولة')});subscribeOrders()}catch(e){}}
 function setLoggedIn(on){$('appRoot').hidden=!on;$('gate').hidden=on}
-async function afterLogin(session){currentUserId=(session&&session.user&&session.user.id)||'';accountEmail=(session&&session.user&&session.user.email)||'';SHOP_ID=currentUserId;if(localOwner&&currentUserId&&localOwner!==currentUserId){data={products:[],sales:[],moves:[],settings:{shopName:'Vape Zone'},nextId:1};serverRev=0;pendingUpload=false;lastPushed='';dirtyProducts.clear();forceLocal=false;customers=[];saveCustomers()}sb=window.supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true}});cloudReady=true;setLoggedIn(true);syncStatus(accountEmail||'متزامن');try{await ensureShopRow();const{data:row,error}=await sb.from('shops').select('rev,data').eq('id',SHOP_ID).maybeSingle();if(error)throw error;if(!row){pendingUpload=true;await pushToCloud()}else{await applyRemote(row,'تم تحميل بيانات المحل من السحابة')}if(!pendingUpload)lastPushed=JSON.stringify(payloadOf(data));mirrorLocal();subscribeCloud();renderAll();loadOrders();syncStoreSlug();maybeAutoSnapshot()}catch(e){cloudReady=false;syncStatus('تعذر الاتصال بالسحابة');toast('تعذر الاتصال بقاعدة البيانات. راجع الاتصال أو إعدادات المشروع.')}}
+async function afterLogin(session){currentUserId=(session&&session.user&&session.user.id)||'';accountEmail=(session&&session.user&&session.user.email)||'';SHOP_ID=currentUserId;if(localOwner&&currentUserId&&localOwner!==currentUserId){data={products:[],sales:[],moves:[],settings:{shopName:'Unique Candles'},nextId:1};serverRev=0;pendingUpload=false;lastPushed='';dirtyProducts.clear();forceLocal=false;customers=[];saveCustomers()}sb=window.supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true}});cloudReady=true;setLoggedIn(true);syncStatus(accountEmail||'متزامن');try{await ensureShopRow();const{data:row,error}=await sb.from('shops').select('rev,data').eq('id',SHOP_ID).maybeSingle();if(error)throw error;if(!row){pendingUpload=true;await pushToCloud()}else{await applyRemote(row,'تم تحميل بيانات المحل من السحابة')}if(!pendingUpload)lastPushed=JSON.stringify(payloadOf(data));mirrorLocal();subscribeCloud();renderAll();loadOrders();syncStoreSlug();maybeAutoSnapshot()}catch(e){cloudReady=false;syncStatus('تعذر الاتصال بالسحابة');toast('تعذر الاتصال بقاعدة البيانات. راجع الاتصال أو إعدادات المشروع.')}}
 async function doLogout(){if(pendingUpload&&cloudReady){try{await pushToCloud()}catch(e){}}try{await sb.auth.signOut()}catch(e){}cloudReady=false;window.location.reload()}
 async function initAuth(){if(!window.supabase){gateMsg('تعذر تحميل مكتبة الاتصال. راجع اتصال الإنترنت أو أعد تحميل الصفحة.','err');return}if(!SB_URL||SB_URL.indexOf('PASTE_')===0){gateMsg('لسه محتاج تضيف رابط مشروع Supabase ومفتاحه في أعلى السكربت (SB_URL و SB_ANON).','err');return}const probe=window.supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true}});const{data:{session}}=await probe.auth.getSession();if(session)await afterLogin(session)}
 let mode='login',accountEmail='';
