@@ -1,15 +1,41 @@
 -- ============================================================
---  Vape Zone Store — المتجر الإلكتروني والطلبات
+--  Unique Candles Store — سكربت المتجر (الطلبات + روابط المتجر)
 --  نفّذ الملف ده في Supabase -> SQL Editor -> Run
---  بعد ما تكون نفّذت supabase-setup.sql
---  الملف آمن للتكرار (idempotent) — لو نفّذته قبل كده، أعد التنفيذ عادي من غير مشكلة.
---  ملاحظة: تعديلات الآجل وقيمة المخزون بسعر البيع كلها في تطبيق المالك (index.html)
---  ومش محتاجة أي تعديل في قاعدة البيانات، بس لازم الملف ده يتنفّز عشان المتجر والطلبات يشتغلوا لايف.
+--  مهم: نفّذ supabase-setup.sql أولاً (هو اللي بينشئ جدول shops).
+--  الملف آمن لإعادة التشغيل (idempotent) — لو نفذته قبل كده هيكمل من غير مشاكل.
+--  ملاحظة: إعدادات الدومين بتتعدل يدوي في ملف المتجر (index.html) مش من قاعدة البيانات.
 -- ============================================================
-
 -- ------------------------------------------------------------
 -- 1) روابط المتاجر: slug فريد لكل محل
 -- ------------------------------------------------------------
+-- ------------------------------------------------------------
+-- 0) ???? shops (?? ?? ????? supabase-setup.sql ?????)
+--    ??? ???? ????????? ??????? - ??? ?? ??? ?????.
+-- ------------------------------------------------------------
+create table if not exists public.shops (
+  id          text primary key,
+  owner       uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  data        jsonb not null default '{"products":[],"sales":[],"moves":[],"settings":{"shopName":"Unique Candles"},"nextId":1}'::jsonb,
+  rev         bigint not null default 0,
+  updated_at  timestamptz not null default now()
+);
+alter table public.shops enable row level security;
+drop policy if exists shops_select on public.shops;
+create policy shops_select on public.shops for select to authenticated using (owner = auth.uid());
+drop policy if exists shops_insert on public.shops;
+create policy shops_insert on public.shops for insert to authenticated with check (owner = auth.uid());
+drop policy if exists shops_update on public.shops;
+create policy shops_update on public.shops for update to authenticated using (owner = auth.uid()) with check (owner = auth.uid());
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'shops'
+  ) then
+    alter publication supabase_realtime add table public.shops;
+  end if;
+end $$;
+
 create table if not exists public.store_slugs (
   slug       text primary key,
   shop_id    text not null unique,
@@ -351,7 +377,7 @@ begin
     'ok', true,
     'store', jsonb_build_object(
       'slug',         coalesce(nullif(cfg ->> 'slug', ''), lower(trim(p_slug))),
-      'name',         coalesce(nullif(cfg ->> 'name', ''), nullif(st.data -> 'settings' ->> 'shopName', ''), 'Vape Zone Store'),
+      'name',         coalesce(nullif(cfg ->> 'name', ''), nullif(st.data -> 'settings' ->> 'shopName', ''), 'Unique Candles'),
       'active',       coalesce(cfg ->> 'active', 'true') <> 'false',
       'phone',        coalesce(cfg ->> 'phone', ''),
       'whatsapp',     coalesce(cfg ->> 'whatsapp', ''),

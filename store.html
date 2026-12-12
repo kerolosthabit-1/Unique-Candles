@@ -527,7 +527,7 @@ html[data-theme="dark"] .ci-var{color:#7cf0bf}
       <div class="hero-badges">
         <span>✅ روائح مميزة</span>
         <span>🚚 تغليف أنيق</span>
-        <span>🏬 استلام من الفرع</span>
+        <span>🕯️ شمع يدوي بعناية</span>
         <span>💵 دفع عند الاستلام</span>
       </div>
     </div>
@@ -537,7 +537,7 @@ html[data-theme="dark"] .ci-var{color:#7cf0bf}
     <div class="wrap trust-grid">
       <div class="trust-item"><i>💵</i><div><b>دفع عند الاستلام</b><small>عاين الأوردر قبل ما تدفع</small></div></div>
       <div class="trust-item"><i>🚚</i><div><b>تغليف أنيق</b><small>لباب البيتفي أسرع وقت</small></div></div>
-      <div class="trust-item"><i>🏬</i><div><b>استلام من الفرع</b><small>من غير رسوم توصيل</small></div></div>
+      <div class="trust-item"><i>🎁</i><div><b>مناسب للهدايا</b><small>تغليف وشكل شيك يفرّح أي حد</small></div></div>
       <div class="trust-item"><i>🛡️</i><div><b>ضمان الجودة</b><small>روائح مميزة 100%</small></div></div>
     </div>
   </section>
@@ -1308,7 +1308,7 @@ function hydrateStore(){
   $('#footName2').textContent=name;
   const zs=storeZones();
   const free=Number(store.freeOver)||0;
-  const feeTag=zs.length?(free>0?`توصيل حسب المنطقة · مجاني فوق ${money(free)}`:'توصيل حسب المنطقة'):(store.deliveryFee>0?('توصيل '+money(store.deliveryFee)+' · استلام من الفرع'):'توصيل واستلام من الفرع');
+  const feeTag=zs.length?(free>0?`توصيل حسب المنطقة · مجاني فوق ${money(free)}`:'توصيل حسب المنطقة'):(store.deliveryFee>0?('توصيل '+money(store.deliveryFee)+' · توصيل'):'توصيل وتوصيل');
   const tag=free>0&&!zs.length?('توصيل '+money(store.deliveryFee)+' · مجاني فوق '+money(free)):feeTag;
   const tagEl=document.querySelector('.brand small');
   if(tagEl)tagEl.textContent=tag;
@@ -1330,7 +1330,7 @@ function hydrateStore(){
   $('#footHours').textContent=store.hours?('🕒 '+store.hours):'🕒 مواعيد العمل';
 
   $('#infoDelivery').textContent=store.deliveryNote||'بنوصّل لباب البيت. رسوم التوصيل واضحة قبل تأكيد الأوردر، والدفع عند الاستلام.';
-  $('#infoPickup').textContent=store.pickupNote||'تقدر تطلب وتستلم بنفسك من الفرع من غير رسوم توصيل.';
+  const _ip=$('#infoPickup'); if(_ip){const _card=_ip.closest('.info-card'); if(_card)_card.style.display='none'; _ip.textContent='';}
   const payKeys=(store.payments&&store.payments.length)?store.payments:['cod'];
   const payLabels=payKeys.map(k=>PAY_SHORT[k]||k).join(' · ');
   $('#infoDeliveryList').innerHTML=[
@@ -1753,9 +1753,7 @@ function setFulfillment(f,silent){ f='delivery'; fulfillment='delivery';
   if($('#deliveryFields')) $('#deliveryFields').hidden=false;
   if($('#pickupBox')) $('#pickupBox').hidden=true;
   if(false){ // pickup disabled
-    const pb=$('#pickupBox'); if(pb) pb.innerHTML='🏬 <b>الاستلام من الفرع:</b> '+(store.address?esc(store.address):'العنوان هيظهر هنا')+
-      (store.hours?' · <b>المواعيد:</b> '+esc(store.hours):'')+
-      (store.pickupNote?'<br>'+esc(store.pickupNote):'');
+    const pb=$('#pickupBox'); if(pb){ pb.innerHTML=''; pb.hidden=true; }
   }
   renderCheckoutSummary();
   if(!silent)renderPayments();
@@ -1786,7 +1784,7 @@ function renderCheckoutSummary(){
   $('#coSummary').innerHTML=`
     ${lines.map(x=>`<div class="cart-line"><span>${esc(x.p.name)}${variantText(x.v,x.p)?` <small>(${esc(variantText(x.v,x.p))})</small>`:''} ×${x.qty}</span><b>${money(x.p.price*x.qty)}</b></div>`).join('')}
     <div class="cart-line" style="margin-top:7px;border-top:1px solid #d9e9e1;padding-top:7px"><span>الإجمالي</span><b>${money(sub)}</b></div>
-    <div class="cart-line"><span>${fulfillment==='pickup'?'الاستلام من الفرع':'التوصيل'+(zone?' — '+esc(zone):'')}</span><b>${fee?money(fee)+freeTag:'مجانًا'}</b></div>
+    <div class="cart-line"><span>${fulfillment==='pickup'?'التوصيل':'التوصيل'+(zone?' — '+esc(zone):'')}</span><b>${fee?money(fee)+freeTag:'مجانًا'}</b></div>
     <div class="cart-line total"><span>المطلوب</span><b>${money(total)}</b></div>\n    ${payment!=='cod'?`<div class="alert warn" style=\"margin:9px 0 0\">${payment==='instapay'?((payProof||payRef)?'✅ إثبات التحويل وصل — هنراجعه ونأكد طلبك.':'📎 ارفع صورة التحويل أو اكتب رقم العملية عشان نأكد طلبك بسرعة.'):'💳 هنتواصل معاك لتأكيد الدفع عبر '+(PAY_LABEL[payment]||payment)+'.'}</div>`:''}`;
   const min=Number(store&&store.minOrder)||0;
   const needZone=fulfillment==='delivery'&&zs.length>0&&!zone;
@@ -1916,7 +1914,7 @@ function showSuccess(o){
     <div class="big-code">${esc(o.code)}</div>
     <div class="total">${money(o.total)}</div>
     <div class="hintbox">${pickup
-      ? '🏬 <b>استلام من الفرع:</b> '+(store.address?esc(store.address):'')+(store.hours?'<br>🕒 '+esc(store.hours):'')+(store.pickupNote?'<br>'+esc(store.pickupNote):'')
+      ? '🏬 <b>توصيل:</b> '+(store.address?esc(store.address):'')+(store.hours?'<br>🕒 '+esc(store.hours):'')
       : '🚚 <b>توصيل:</b> '+esc(store.deliveryNote||'هنكلمك لتأكيد العنوان ووقت التوصيل.')}</div>
     <div class="acts">
       <button class="btn primary block" onclick="openTrack('${esc(o.code)}')">📦 تتبع الأوردر</button>
@@ -1983,7 +1981,7 @@ async function trackOrder(e){
       <div class="items-mini">
         ${o.area?`<div><span>📍 ${pickup?'الاستلام':'المنطقة'}</span><b>${esc(o.area)}</b></div>`:''}
         ${(o.items||[]).map(it=>`<div><span>${esc(it.name)}${it.variant?` <small>(${esc(it.variant)})</small>`:''} ×${Number(it.qty)||0}</span><b>${money(it.subtotal)}</b></div>`).join('')}
-        <div><span>${pickup?'الاستلام من الفرع':'التوصيل'}</span><b>${Number(o.deliveryFee)?money(o.deliveryFee):'مجانًا'}</b></div>
+        <div><span>${pickup?'التوصيل':'التوصيل'}</span><b>${Number(o.deliveryFee)?money(o.deliveryFee):'مجانًا'}</b></div>
         <div><span>الإجمالي</span><b style="color:var(--brand-d)">${money(o.total)}</b></div>
       </div>
       ${o.payment==='instapay'?`<div class="alert ${o.hasProof||o.paymentRef?'ok':'warn'}">🏦 <b>إنستاباي:</b> ${o.hasProof?'تم رفع إثبات التحويل ✅':'مفيش صورة إثبات'+(o.paymentRef?'':' — ابعت الصورة للمحل')}${o.paymentRef?' · رقم العملية: '+esc(o.paymentRef):''}</div>`:''}

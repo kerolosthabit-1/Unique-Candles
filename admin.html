@@ -2369,8 +2369,7 @@ function storeCfg(){
  zones:Array.isArray(s.zones)?s.zones.filter(z=>z&&String(z.name||'').trim()).map(z=>({name:String(z.name).trim(),fee:Math.max(0,Number(z.fee)||0)})):[],
  minOrder:Number(s.minOrder)||0,
  autoCancelHours:s.autoCancelHours==null?24:Math.max(0,Math.min(720,Number(s.autoCancelHours)||0)),
- deliveryNote:s.deliveryNote||'',
- pickupNote:s.pickupNote||'',
+ deliveryNote:s.deliveryNote||'',
  paymentInfo:s.paymentInfo||'',
  telegramToken:s.telegramToken||'',
  telegramChat:s.telegramChat||'',
@@ -2418,8 +2417,7 @@ function renderStoreSettings(){
  $('storeFreeOver').value=s.freeOver;
  $('storeMinOrder').value=s.minOrder;
  if($('storeAutoCancel'))$('storeAutoCancel').value=s.autoCancelHours;
- $('storeDeliveryNote').value=s.deliveryNote;
- if($('storePickupNote')) $('storePickupNote').value=s.pickupNote;
+ $('storeDeliveryNote').value=s.deliveryNote;
  $('storeAnnouncement').value=s.announcement;
  $('storePaymentInfo').value=s.paymentInfo;
  $('storeTgToken').value=s.telegramToken;
@@ -2462,8 +2460,7 @@ async function saveStoreSettings(){
  zones:readStoreZones(),
  minOrder:Math.max(0,Number($('storeMinOrder').value)||0),
  autoCancelHours:Math.max(0,Math.min(720,Math.floor(Number($('storeAutoCancel').value)||0))),
- deliveryNote:$('storeDeliveryNote').value.trim(),
- pickupNote: ($('storePickupNote')?$('storePickupNote').value.trim():''),
+ deliveryNote:$('storeDeliveryNote').value.trim(),
  paymentInfo:$('storePaymentInfo').value.trim(),
  telegramToken:$('storeTgToken').value.trim(),
  telegramChat:$('storeTgChat').value.trim(),
