@@ -647,7 +647,25 @@ async function pushToCloud(){if(!sb||!cloudReady||!SHOP_ID||pushing)return;pushi
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&Array.isArray(x.products)&&Array.isArray(x.sales)&&Array.isArray(x.moves)){data={products:x.products,sales:x.sales,moves:x.moves,settings:{...data.settings,...(x.settings||{})},nextId:Number(x.nextId)||1};pendingUpload=!!x.pending;localOwner=x.owner||'';dirtyProducts=new Set(Array.isArray(x.dirty)?x.dirty.map(String):[]);forceLocal=!!x.force}serverRev=Number(x&&x.rev)||0;if(Array.isArray(x&&x.audit)){audit=x.audit}}catch(e){}}
 function uid(){return String(data.nextId++);}
 function product(id){return data.products.find(p=>p.id===id)}
-window.showView=function(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${view}`));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='easy')renderEasy();if(view==='dashboard')renderDashboard();if(view==='products')renderProducts();if(view==='sale')renderSale();if(view==='orders'){renderOrders();loadOrders();}if(view==='purchases')renderPurchases();if(view==='reports')renderReports();if(view==='settings'){renderSettings();renderCustomers();renderInvLogs();renderStoreSettings();loadReviews();renderArchive();renderStocktake();renderAuditLog()}}
+
+function renderCustomers(){ /* section not present in this build */ }
+function renderInvLogs(){ /* section not present in this build */ }
+function renderArchive(){ /* section not present in this build */ }
+function renderStocktake(){ /* section not present in this build */ }
+function renderAuditLog(){ /* section not present in this build */ }
+window.showView=function(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${view}`));
+  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  const safe=(fn)=>{try{fn()}catch(e){console.error('view render error',view,e)}};
+  if(view==='easy')safe(renderEasy);
+  if(view==='dashboard')safe(renderDashboard);
+  if(view==='products')safe(renderProducts);
+  if(view==='sale')safe(renderSale);
+  if(view==='orders'){safe(renderOrders);safe(loadOrders);}
+  if(view==='purchases')safe(renderPurchases);
+  if(view==='reports')safe(renderReports);
+  if(view==='settings'){safe(renderSettings);safe(renderCustomers);safe(renderInvLogs);safe(renderStoreSettings);safe(loadReviews);safe(renderArchive);safe(renderStocktake);safe(renderAuditLog);}
+}
 
 const CAT_EMOJI={'شموع كلاسيك':'🕯️','شموع معطرة':'🌸','شموع ديكور':'✨','هدايا':'🎁','طقم شموع':'🧺','اكسسوارات':'🎀','أخرى':'🕯️'};
  const CAT_ART={'شموع كلاسيك':['#d8b48a','#7a4b3a'],'شموع معطرة':['#f3c6cf','#b06a7a'],'شموع ديكور':['#c8b6a6','#6a4a3a'],'هدايا':['#f2d7a6','#b07a4a'],'طقم شموع':['#d7c2ae','#8a5a44'],'اكسسوارات':['#e7c9b7','#9b6a58'],'أخرى':['#cbb8a8','#6f5649']};
@@ -3290,7 +3308,7 @@ document.addEventListener('click',e=>{
 if($('testTgBtn'))$('testTgBtn').onclick=window.testTelegram;
 document.addEventListener('click',()=>{try{if(window.__vzAudio&&window.__vzAudio.state==='suspended')window.__vzAudio.resume()}catch(e){}},{once:true});
 
-function renderAll(){renderDashboard();renderEasy();renderProducts();renderSale();renderPurchases();renderReports();renderOrders();updateOrderBadge();renderSettings()}
+function renderAll(){const safe=fn=>{try{fn()}catch(e){console.error('renderAll',e)}};safe(renderDashboard);safe(renderEasy);safe(renderProducts);safe(renderSale);safe(renderPurchases);safe(renderReports);safe(renderOrders);safe(updateOrderBadge);safe(renderSettings)}
 function gateMsg(text,kind){const el=$('gateMsg');el.textContent=text||'';el.className='gate-msg'+(kind?` ${kind}`:'')}
 function syncStatus(text){const el=$('accountInfo');if(el)el.textContent=text}
 function applyData(d){data={products:d.products||[],sales:d.sales||[],moves:d.moves||[],settings:{shopName:'Unique Candles',...(d.settings||{})},nextId:Number(d.nextId)||1};if(Array.isArray(d.customers)){customers=d.customers;saveCustomers()}if(Array.isArray(d.audit)){audit=d.audit;saveAudit()}cart=cart.filter(x=>product(x.id))}
@@ -3314,7 +3332,7 @@ $('logoutBtn').onclick=doLogout;
 window.addEventListener('online',()=>{if(sb&&cloudReady){syncStatus(accountEmail||'متزامن');pushToCloud().then(()=>fetchCloud('تم استرجاع الاتصال'));loadOrders(true)}});
 window.addEventListener('offline',()=>syncStatus('بدون إنترنت — التعديلات هتُرفع عند الرجوع'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){try{maybeAutoSnapshot()}catch(e){}}else if(sb&&cloudReady){fetchCloud(null);loadOrders(true)}});
-lastSnapshotAt=lastSnapshotTime();load();renderNav();applyCompact();applyBgPhoto();renderAll();initAuth();
+try{lastSnapshotAt=lastSnapshotTime()}catch(e){} try{load()}catch(e){console.error(e)} try{renderNav()}catch(e){console.error(e)} try{applyCompact()}catch(e){} try{applyBgPhoto()}catch(e){} try{renderAll()}catch(e){console.error(e)} try{initAuth()}catch(e){console.error(e)}
 
 /* ==== تفاعل اللمس والحركة (مهم للآيفون: iOS مش بيشغّل :active من غير لمسة JS) ==== */
 (function initVzMotion(){
