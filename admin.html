@@ -874,7 +874,7 @@ window.restoreSnapshot=function(id){
  const count=a=>Array.isArray(a)?a.length:0;
  $('restorePreviewModal')?.remove();
  const html=`<div class="modal" id="restorePreviewModal"><div class="modal-card" style="width:min(620px,100%)"><div class="modal-head"><div><h3>معاينة النسخة قبل الاستعادة</h3><p class="muted" style="margin:4px 0 0">${esc(s.reason||'محلية')} — ${esc(whenText(s.at))}</p></div><button type="button" class="icon-btn" onclick="closeRestorePreview()">✕</button></div><div class="stmt-sum"><div class="stmt-box"><small>الأصناف</small><b>${count(p.products)}</b></div><div class="stmt-box"><small>الفواتير</small><b>${count(p.sales)}</b></div><div class="stmt-box"><small>حركات المخزون</small><b>${count(p.moves)}</b></div><div class="stmt-box"><small>العملاء</small><b>${count(p.customers)}</b></div></div><div class="integrity-item"><span>⚠️</span><div>الاستعادة هتستبدل البيانات الحالية على الشمعة ده (${data.products.length} صنف · ${data.sales.length} فاتورة). هنحفظ نسخة تلقائية من الوضع الحالي قبل الاستعادة.</div></div><div class="modal-actions"><button type="button" class="secondary" onclick="closeRestorePreview()">إلغاء</button><button type="button" onclick="doRestoreSnapshot('${esc(s.id)}')">استعادة النسخة</button></div></div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
 }
 window.closeRestorePreview=function(){$('restorePreviewModal')?.remove()}
 window.doRestoreSnapshot=function(id){
@@ -1271,7 +1271,7 @@ window.openImportProductsPreview=function(){
  <div class="se-credit-note">الاستيراد بياخد نسخة احتياطية تلقائية قبل التنفيذ. الأصناف الجديدة بتتسجل بحركة «رصيد افتتاحي»، وتغيير كمية الأصناف الموجودة بيتسجل «تسوية جرد» في سجل الحركات.</div>
  <div class="modal-actions"><button type="button" class="secondary" onclick="downloadProductsImportTemplate()">تنزيل قالب CSV</button><button type="button" class="secondary" onclick="closeImportProducts()">إلغاء</button><button type="button" onclick="commitProductsImport()"${nw+ex?'':' disabled'}>استيراد ${nw} صنف جديد${ex?' وتحديث '+ex:''}</button></div>
  </div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
 }
 window.closeImportProducts=function(){$('importProductsModal')?.remove()}
 window.importModeNote=function(){
@@ -1330,7 +1330,7 @@ function renderSale(){const q=normalizeArabic($('saleSearch').value.trim());cons
 window.setSaleCategory=function(cat){saleCategory=cat;renderSale()}
 window.addCart=function(id){const p=product(id);if(!p)return;const row=cart.find(x=>x.id===id);if((row?.qty||0)>=p.qty){toast('الكمية المطلوبة أكبر من المخزون');return}if(row)row.qty++;else cart.push({id,qty:1});renderCart()}
 window.scanBarcode=function(){const input=document.createElement('input');input.type='file';input.accept='image/*';input.capture='environment';input.onchange=async(e)=>{const file=e.target.files[0];if(!file)return;toast('جاري محاولة المسح...');try{if(typeof BarcodeDetector==='undefined'){toast('متصفحك مايدعمش مسح الباركود بالكاميرا هنا');return}const bd=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code']});const i=await createImageBitmap(file);const codes=await bd.detect(i);if(!codes.length){toast('مفيش باركود واضح - جرب تاني بقرب أكتر');return}const code=String(codes[0].rawValue||'').trim();if(!code){toast('مفيش باركود واضح');return}const p=data.products.find(x=>String(x.code||'').trim()===code);if(!p){toast('مفيش صنف بالكود ده: '+code);return}if(p.qty<=0){toast('الصنف ده نفذ من المخزون');return}addCart(p.id);toast('تم إضافة '+p.name)}catch(err){toast('فشل مسح الباركود')}};input.click()}
-window.openReturnModal=function(){const list=data.sales.filter(s=>!s.voided).slice(-20).reverse().map(s=>`<option value="${s.id}">#${s.id} - ${s.date} - ${money(s.total)}</option>`).join('');if(!list){toast('مفيش فواتير سارية تعمل عليها مرتجع');return}const html=`<div class="modal" id="returnModal"><div class="modal-card"><div class="modal-head"><h3>مرتجع / استبدال</h3><button class="icon-btn" onclick="closeReturnModal()">✕</button></div><div class="field"><label>اختار الفاتورة</label><select id="retSale">${list}</select></div><div class="field"><label>نوع العملية</label><select id="retType"><option value="return">مرتجع</option><option value="exchange">استبدال</option></select></div><div class="field"><label>سبب</label><input id="retReason" placeholder="اختياري"></div><div class="modal-actions"><button class="secondary" onclick="closeReturnModal()">إلغاء</button><button onclick="doReturn()">تطبيق</button></div></div></div>`;document.body.insertAdjacentHT('beforeend',html)}
+window.openReturnModal=function(){const list=data.sales.filter(s=>!s.voided).slice(-20).reverse().map(s=>`<option value="${s.id}">#${s.id} - ${s.date} - ${money(s.total)}</option>`).join('');if(!list){toast('مفيش فواتير سارية تعمل عليها مرتجع');return}const html=`<div class="modal" id="returnModal"><div class="modal-card"><div class="modal-head"><h3>مرتجع / استبدال</h3><button class="icon-btn" onclick="closeReturnModal()">✕</button></div><div class="field"><label>اختار الفاتورة</label><select id="retSale">${list}</select></div><div class="field"><label>نوع العملية</label><select id="retType"><option value="return">مرتجع</option><option value="exchange">استبدال</option></select></div><div class="field"><label>سبب</label><input id="retReason" placeholder="اختياري"></div><div class="modal-actions"><button class="secondary" onclick="closeReturnModal()">إلغاء</button><button onclick="doReturn()">تطبيق</button></div></div></div>`;document.body.insertAdjacentHTML('beforeend',html)}
 window.closeReturnModal=function(){$('returnModal')?.remove()}
 window.doReturn=function(){
  try{
@@ -1371,10 +1371,10 @@ window.doReturn=function(){
  toast(`تم ${label} وإرجاع الأصناف للمخزون`);
  }catch(e){toast(e&&e.message||'ما حصلش مرتجع')}
 }
-window.openCustomersModal=function(){const debt=customers.reduce((s,c)=>s+(Number(c.balance)||0),0);const list=customers.length?customers.map(c=>`<div class="quick-row"><div><strong>${esc(c.name)}</strong><small>${esc(c.phone||'')}</small></div><div style="text-align:left;display:flex;align-items:center;gap:8px"><div><div>${money(c.balance||0)}</div><small>الرصيد</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="secondary small" onclick="openCustomerStatement('${c.id}')">كشف</button>${Number(c.balance||0)>0?`<button class="secondary small" onclick="settleCustomer('${c.id}')">تسديد</button>`:''}</div></div></div>`).join(''):'<div class="empty">مفيش عملاء</div>';const html=`<div class="modal" id="custModal"><div class="modal-card"><div class="modal-head"><h3>العملاء والحساب الآجل</h3><button class="icon-btn" onclick="closeCustomersModal()">✕</button></div><div class="field"><label>اسم العميل</label><input id="custName"></div><div class="field"><label>رقم التليفون</label><input id="custPhone"></div><div class="modal-actions"><button onclick="addCustomer()">إضافة عميل</button></div><div class="total-line final" style="margin-top:14px"><span>إجمالي المديونيات</span><b>${money(debt)}</b></div><div style="margin-top:8px" id="custList">${list}</div></div></div>`;document.body.insertAdjacentHT('beforeend',html)}
+window.openCustomersModal=function(){const debt=customers.reduce((s,c)=>s+(Number(c.balance)||0),0);const list=customers.length?customers.map(c=>`<div class="quick-row"><div><strong>${esc(c.name)}</strong><small>${esc(c.phone||'')}</small></div><div style="text-align:left;display:flex;align-items:center;gap:8px"><div><div>${money(c.balance||0)}</div><small>الرصيد</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="secondary small" onclick="openCustomerStatement('${c.id}')">كشف</button>${Number(c.balance||0)>0?`<button class="secondary small" onclick="settleCustomer('${c.id}')">تسديد</button>`:''}</div></div></div>`).join(''):'<div class="empty">مفيش عملاء</div>';const html=`<div class="modal" id="custModal"><div class="modal-card"><div class="modal-head"><h3>العملاء والحساب الآجل</h3><button class="icon-btn" onclick="closeCustomersModal()">✕</button></div><div class="field"><label>اسم العميل</label><input id="custName"></div><div class="field"><label>رقم التليفون</label><input id="custPhone"></div><div class="modal-actions"><button onclick="addCustomer()">إضافة عميل</button></div><div class="total-line final" style="margin-top:14px"><span>إجمالي المديونيات</span><b>${money(debt)}</b></div><div style="margin-top:8px" id="custList">${list}</div></div></div>`;document.body.insertAdjacentHTML('beforeend',html)}
 window.closeCustomersModal=function(){$('custModal')?.remove()}
 window.addCustomer=function(){const name=$('custName').value.trim();const phone=$('custPhone').value.trim();if(!name){toast('اكتب اسم العميل');return}customers.push({id:uid(),name,phone,balance:0,upd:Date.now(),created:dateTime()});logAudit('إضافة عميل',`إضافة عميل «${name}»${phone?' — '+phone:''}`);saveCustomers();save();closeCustomersModal();openCustomersModal();toast('تم إضافة العميل')}
-window.openCountModal=function(){const html=`<div class="modal" id="countModal"><div class="modal-card"><div class="modal-head"><h3>جرد فعلي وتسوية الفروقات</h3><button class="icon-btn" onclick="closeCountModal()">✕</button></div><p class="muted">اكتب الكمية الفعلية لكل صنف وسيتم حساب الفرق وتسويته للمخزون.</p><div style="max-height:50vh;overflow:auto;margin-top:10px">${data.products.map(p=>`<div class="field" style="flex-direction:row;align-items:center;justify-content:space-between"><div><strong>${esc(p.name)}</strong><div class="muted">الموجود فعليًا حسب النظام: ${p.qty}</div></div><input type="number" style="width:120px" id="cnt_${p.id}" placeholder="فعلي"></div>`).join('')}</div><div class="modal-actions"><button class="secondary" onclick="closeCountModal()">إلغاء</button><button onclick="applyCount()">تسوية المخزون</button></div></div></div>`;document.body.insertAdjacentHT('beforeend',html)}
+window.openCountModal=function(){const html=`<div class="modal" id="countModal"><div class="modal-card"><div class="modal-head"><h3>جرد فعلي وتسوية الفروقات</h3><button class="icon-btn" onclick="closeCountModal()">✕</button></div><p class="muted">اكتب الكمية الفعلية لكل صنف وسيتم حساب الفرق وتسويته للمخزون.</p><div style="max-height:50vh;overflow:auto;margin-top:10px">${data.products.map(p=>`<div class="field" style="flex-direction:row;align-items:center;justify-content:space-between"><div><strong>${esc(p.name)}</strong><div class="muted">الموجود فعليًا حسب النظام: ${p.qty}</div></div><input type="number" style="width:120px" id="cnt_${p.id}" placeholder="فعلي"></div>`).join('')}</div><div class="modal-actions"><button class="secondary" onclick="closeCountModal()">إلغاء</button><button onclick="applyCount()">تسوية المخزون</button></div></div></div>`;document.body.insertAdjacentHTML('beforeend',html)}
 window.closeCountModal=function(){$('countModal')?.remove()}
 window.applyCount=function(){
  const changes=[];
@@ -1458,7 +1458,7 @@ window.openSaleEdit=function(id){
  const historyNote=editCount?`<div class="se-credit-note"><b>✏️ الفاتورة دي معدّلة${editCount>1?' '+editTimesText(editCount):''}.</b> آخر تعديل: ${esc(sale.editedAt||'—')} — <button type="button" class="secondary small" onclick="openSaleHistory('${esc(sale.id)}')">عرض سجل قبل/بعد الأصلي</button></div>`:'';
  const note=[isCredit?`فاتورة آجل على ${esc(sale.customer&&sale.customer.name||'عميل')} — أي تغيير في الإجمالي هيعدّل مديونية العميل بنفس الفرق.`:'المدفوع لازم يكون أكبر من أو يساوي الإجمالي بعد التعديل.',hasReturns?'⚠️ الفاتورة دي اتعمل عليها مرتجع — تعديل الكميات أو الأصناف ممكن يسبب فرق في المخزون، راجع قبل الحفظ.':''].filter(Boolean).join('<br>');
  const html=`<div class="modal" id="saleEditModal"><div class="modal-card" style="width:min(920px,100%)"><div class="modal-head"><div><h3>تعديل الفاتورة #${esc(sale.id)}</h3><p class="muted" style="margin:4px 0 0">${esc(sale.date)}</p></div><button type="button" class="icon-btn" onclick="closeSaleEdit()">✕</button></div>${saleEditCompareHT(saleEditBase)}${historyNote}<div id="seItems">${rows}</div><div class="form-actions" style="margin-top:10px"><button type="button" class="secondary" onclick="saleEditAddRow()">＋ إضافة صنف</button></div><div class="form-grid" style="margin-top:14px"><div class="field"><label>الخصم (ج.م)</label><input id="seDiscount" type="number" min="0" step=".01" value="${Number(sale.discount)||0}" oninput="saleEditRecalc()"></div>${isCredit?`<div class="field"><label>طريقة الدفع</label><input value="آجل — على حساب العميل" disabled></div>`:`<div class="field"><label>المدفوع (ج.م)</label><input id="sePaid" type="number" min="0" step=".01" value="${Number(sale.paid)||0}" oninput="saleEditRecalc()"></div>`}</div><div class="total-line" style="margin-top:12px"><span>الإجمالي قبل الخصم</span><b id="seSubtotal">0 ج.م</b></div>${Number(sale.deliveryFee)>0?`<div class="total-line"><span>رسوم التوصيل</span><b id="seDeliveryTotal">${money(sale.deliveryFee)}</b></div>`:''}<div class="total-line final"><span>${Number(sale.deliveryFee)>0?'الإجمالي بعد الخصم والتوصيل':'الإجمالي بعد الخصم'}</span><b id="seTotal">0 ج.م</b></div><div class="total-line"><span>المكسب بعد التعديل</span><b id="seProfit">0 ج.م</b></div>${isCredit?'':`<div class="total-line"><span>الباقي للعميل</span><b id="seChange">0 ج.م</b></div>`}<div class="field" style="margin-top:12px"><label>سبب التعديل (اختياري)</label><input id="seReason" placeholder="مثال: تصحيح سعر / العميل رجع صنف" maxlength="120"></div><div class="se-impact" id="seImpact">—</div><div class="se-credit-note ${hasReturns?'se-warn':''}">${note}</div><div class="modal-actions"><button type="button" class="secondary" onclick="closeSaleEdit()">إلغاء</button><button type="button" onclick="applySaleEdit('${esc(sale.id)}')">حفظ التعديل</button></div></div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
  saleEditRecalc();
 }
 window.closeSaleEdit=function(){$('saleEditModal')?.remove();saleEditBase=null;saleEditOldRows=new Map()}
@@ -1480,7 +1480,7 @@ window.openSaleHistory=function(id){
  const sub=sale.voided?`⛔ ملغية · ${esc(sale.voidedAt||'')}`:(edits.length?`✏️ معدّلة ${editTimesText(totalEdits)} · آخر تعديل ${esc(sale.editedAt||'—')}`:'تفاصيل الفاتورة');
  const actions=sale.voided?`<button type="button" onclick="closeSaleHistory();repeatSale('${esc(sale.id)}')">نسخ كفاتورة جديدة</button>`:`<button type="button" onclick="closeSaleHistory();openSaleEdit('${esc(sale.id)}')">تعديل الفاتورة</button>`;
  const html=`<div class="modal" id="saleHistoryModal"><div class="modal-card se-history"><div class="modal-head"><div><h3>الفاتورة #${esc(sale.id)} — ${sale.voided?'ملغية':'قبل وبعد'}</h3><p class="muted" style="margin:4px 0 0">${sub}</p></div><button type="button" class="icon-btn" onclick="closeSaleHistory()">✕</button></div>${voidNote}<div class="se-compare">${saleSummaryHT(original,'الفاتورة الأصلية قبل أي تعديل',false)}${saleSummaryHT(current,'الوضع الحالي بعد التعديلات',true)}</div>${edits.length?`<div class="se-hist-card"><div class="se-hist-head"><b>سجل التعديلات (${editsLabel})</b><span class="muted">الأحدث أولاً</span></div></div>${cards}`:''}<div class="modal-actions"><button type="button" class="secondary" onclick="closeSaleHistory()">إغلاق</button>${actions}</div></div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
 }
 window.closeSaleHistory=function(){$('saleHistoryModal')?.remove()}
 
@@ -1514,7 +1514,7 @@ window.openMoveEdit=function(idx){
  <div class="se-credit-note">التعديل بيصحّح السجل، ورصيد المخزون بيتغيّر بالفرق بس لو الخيار فوق مفعّل وفيه صنف مربوط. حركات البيع والشراء الأصلية مش بتتغيّر.</div>
  <div class="modal-actions"><button type="button" class="secondary" onclick="closeMoveEdit()">إلغاء</button><button type="button" onclick="applyMoveEdit()">حفظ التعديل</button></div>
  </div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
  moveEditPreview();
 }
 window.closeMoveEdit=function(){$('moveEditModal')?.remove();moveEditIdx=-1}
@@ -1588,7 +1588,7 @@ window.openMoveHistory=function(idx){
  const diff=rows.map(([k,o,c])=>`<div class="total-line"><span>${esc(k)}</span><b>${esc(String(o))}${String(o)!==String(c)?` <span style="color:var(--accent)">← ${esc(String(c))}</span>`:''}</b></div>`).join('');
  const cards=edits.slice().reverse().map((e,i)=>`<div class="se-hist-card"><div class="se-hist-head"><b>تعديل #${edits.length-i}</b><span class="muted">${esc(e.at||'—')}</span></div>${e.reason?`<div class="muted" style="font-size:12px;margin-top:4px;line-height:1.8">السبب: ${esc(e.reason)}</div>`:`<div class="muted" style="font-size:12px;margin-top:4px">بدون سبب مسجّل</div>`}<div class="muted" style="font-size:12px;margin-top:6px;line-height:1.9">${esc(String((e.before||{}).type||''))} · ${esc(String((e.before||{}).name||''))} · الكمية ${Number((e.before||{}).qty)||0} ← ${Number((e.after||{}).qty)||0}</div></div>`).join('');
  const html=`<div class="modal" id="moveHistoryModal"><div class="modal-card" style="width:min(560px,100%)"><div class="modal-head"><div><h3>حركة مخزون — قبل/بعد</h3><p class="muted" style="margin:4px 0 0">✏️ معدّلة ${editTimesText(Number(m.editCount)||edits.length)} · آخر تعديل ${esc(m.editedAt||'—')}</p></div><button type="button" class="icon-btn" onclick="closeMoveHistory()">✕</button></div><div class="total-line" style="border-top:0"><span>الحالة الأصلية</span><b>${esc(original.date||'')}</b></div>${diff}<div class="se-hist-card" style="margin-top:12px"><div class="se-hist-head"><b>سجل التعديلات</b><span class="muted">الأحدث أولاً</span></div></div>${cards}<div class="modal-actions"><button type="button" class="secondary" onclick="closeMoveHistory()">إغلاق</button><button type="button" onclick="closeMoveHistory();openMoveEdit(${idx})">تعديل الحركة</button></div></div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
 }
 window.closeMoveHistory=function(){$('moveHistoryModal')?.remove()}
 
@@ -1610,7 +1610,7 @@ window.openMoveDelete=function(idx){
  <div class="se-credit-note">الحركة مش هتتشال نهائيًا — هتتنقل لقائمة «المحذوفات» وتقدر ترجّعها في أي وقت. الحذف بيتزامن مع باقي الشموع.</div>
  <div class="modal-actions"><button type="button" class="secondary" onclick="closeMoveDelete()">إلغاء</button><button type="button" class="danger" onclick="applyMoveDelete()">حذف الحركة</button></div>
  </div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
  moveDeletePreview();
 }
 window.closeMoveDelete=function(){$('moveDeleteModal')?.remove();moveDeleteIdx=-1}
@@ -1648,7 +1648,7 @@ window.openMoveDeleted=function(){
  $('moveDeletedModal')?.remove();
  const rows=items.map(({m,i})=>`<div class="quick-row"><div style="min-width:0"><strong>${esc(m.type)} · ${esc(m.name)}</strong><small>${esc(m.date)} · الكمية ${Number(m.qty)>0?'+':''}${Number(m.qty)||0}${m.deleteReason?` · ${esc(m.deleteReason)}`:''} · اتحذفت ${esc(m.deletedAt||'—')}</small></div><div><button type="button" class="secondary small" onclick="restoreMove(${i})">استرجاع</button></div></div>`).join('');
  const html=`<div class="modal" id="moveDeletedModal"><div class="modal-card" style="width:min(600px,100%)"><div class="modal-head"><div><h3>حركات مخزون محذوفة</h3><p class="muted" style="margin:4px 0 0">${items.length} حركة — الأحدث أولاً</p></div><button type="button" class="icon-btn" onclick="closeMoveDeleted()">✕</button></div>${rows}<div class="modal-actions"><button type="button" class="secondary" onclick="closeMoveDeleted()">إغلاق</button></div></div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
 }
 window.closeMoveDeleted=function(){$('moveDeletedModal')?.remove()}
 window.restoreMove=function(idx){
@@ -1668,7 +1668,7 @@ window.restoreMove=function(idx){
 
 window.saleEditAddRow=function(){
  const idx=++saleEditSeq;
- $('seItems').insertAdjacentHT('beforeend',saleEditRowHT({id:'',name:'',qty:1,price:0,cost:0},idx));
+ $('seItems').insertAdjacentHTML('beforeend',saleEditRowHT({id:'',name:'',qty:1,price:0,cost:0},idx));
  saleEditRecalc();
 }
 window.saleEditRemoveRow=function(btn){
@@ -1862,7 +1862,7 @@ window.openEasySale=function(mode='cash'){
  <div class="se-credit-note">${easyMode==='credit'?'الكمية بتتخصم من المخزون فورًا، والقيمة بتفضل مديونية لحد ما العميل يسدّد.':'المخزون والفاتورة بيتسجلوا بعد ما تضغط تأكيد بس.'}</div>
  <div class="modal-actions"><button type="button" class="secondary" onclick="closeEasySale()">إلغاء</button><button type="button" id="easyConfirm" onclick="applyEasySale()">تأكيد ${easyMode==='credit'?'البيع الآجل':'البيع'}</button></div>
  </div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
  renderEasySaleRows();
 };
 window.closeEasySale=function(){$('easySaleModal')?.remove();easyCart=[]};
@@ -1933,7 +1933,7 @@ window.openEasySettle=function(prefId=''){
  <div class="se-impact" id="easySettlePreview" style="margin-top:10px">—</div>
  <div class="modal-actions"><button type="button" class="secondary" onclick="closeEasySettle()">إلغاء</button><button type="button" onclick="applyEasySettle()">تأكيد السداد</button></div>
  </div></div>`;
- $('easySettleModal')?.remove();document.body.insertAdjacentHT('beforeend',html);
+ $('easySettleModal')?.remove();document.body.insertAdjacentHTML('beforeend',html);
  $('ezCust').value=sel;easySettlePreview();
 };
 window.closeEasySettle=function(){$('easySettleModal')?.remove()};
@@ -1963,7 +1963,7 @@ window.openEasyCount=function(){
  <div class="se-impact" id="easyCountPreview" style="margin-top:10px">—</div>
  <div class="modal-actions"><button type="button" class="secondary" onclick="closeEasyCount()">إلغاء</button><button type="button" onclick="applyEasyCount()">تسوية الجرد</button></div>
  </div></div>`;
- $('easyCountModal')?.remove();document.body.insertAdjacentHT('beforeend',html);easyCountPreview();
+ $('easyCountModal')?.remove();document.body.insertAdjacentHTML('beforeend',html);easyCountPreview();
 };
 window.closeEasyCount=function(){$('easyCountModal')?.remove()};
 function easyCountChanges(){
@@ -2203,7 +2203,7 @@ window.openIntegrity=function(){
  $('integrityModal')?.remove();
  const issues=integrityIssues();
  const html=`<div class="modal" id="integrityModal"><div class="modal-card" style="width:min(700px,100%)"><div class="modal-head"><div><h3>فحص سلامة البيانات</h3><p class="muted" style="margin:4px 0 0">${data.products.length} صنف · ${data.sales.length} فاتورة · ${data.moves.length} حركة · ${customers.length} عميل</p></div><button type="button" class="icon-btn" onclick="closeIntegrity()">✕</button></div>${issues.length?issues.map(x=>`<div class="integrity-item ${x.bad?'bad':'ok'}"><span>${x.bad?'⛔':'ℹ️'}</span><div>${esc(x.text)}</div></div>`).join(''):'<div class="integrity-item ok"><span>✅</span><div>كل الأرقام متسقة. مفيش مشاكل.</div></div>'}<div class="modal-actions"><button type="button" class="secondary" onclick="closeIntegrity()">إغلاق</button>${issues.some(x=>x.fix)?'<button type="button" onclick="fixSaleTotals()">إصلاح إجماليات الفواتير</button>':''}</div></div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
 }
 window.closeIntegrity=function(){$('integrityModal')?.remove()}
 window.fixSaleTotals=function(){
@@ -2270,7 +2270,7 @@ window.openCustomerStatement=function(id){
  const payRows=payments.slice().reverse().map(p=>`<div class="se-cmp-row"><span>${esc(p.date||'—')}</span><b>${money(p.amount)}</b></div>`).join('')||'<div class="muted" style="font-size:12px">مفيش مدفوعات مسجلة</div>';
  const html=`<div class="modal" id="custStatementModal"><div class="modal-card se-history"><div class="modal-head"><div><h3>كشف حساب — ${esc(c.name)}</h3><p class="muted" style="margin:4px 0 0">${esc(c.phone||'بدون رقم')} · ${sales.length} فاتورة آجل</p></div><button type="button" class="icon-btn" onclick="closeCustomerStatement()">✕</button></div><div class="stmt-sum"><div class="stmt-box"><small>الرصيد الحالي</small><b>${money(c.balance)}</b></div><div class="stmt-box"><small>إجمالي الآجل</small><b>${money(charged)}</b></div><div class="stmt-box"><small>إجمالي المدفوع</small><b>${money(paid)}</b></div><div class="stmt-box"><small>المتبقي بعد التوزيع</small><b>${money(netRemaining)}</b></div></div><div class="panel" style="box-shadow:none;margin:0"><h3 style="font-size:13px">أعمار الديون (بعد خصم المدفوعات)</h3><div class="aging">${buckets.map(([k,v])=>`<div>${k} يوم<b>${money(v)}</b></div>`).join('')}</div></div><div class="se-credit-note">💡 المدفوعات بتخصم تلقائيًا من أقدم فاتورة أولاً — لما تسدّد جزء، المتبقي بيقل فورًا في الكشف وأعمار الديون من غير ما تنتظر تسدّد الفاتورة كلها.</div><div style="margin-top:12px">${table(['الفاتورة','التاريخ','الأصناف (مدفوع/متبقي)','الإجمالي','المدفوع','المتبقي','العمر','الحالة'],rows.length?[rows]:[],'مفيش فواتير آجل على العميل')}</div><div class="se-hist-card"><div class="se-hist-head"><b>المدفوعات (${payments.length})</b><span class="muted">الأحدث أولاً</span></div>${payRows}</div><div class="modal-actions"><button type="button" class="secondary" onclick="closeCustomerStatement()">إغلاق</button>${Number(c.balance)>0?`<button type="button" onclick="closeCustomerStatement();settleCustomer('${esc(c.id)}')">تسديد</button>`:''}</div></div></div>`;
  $('custStatementModal')?.remove();
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
 }
 window.closeCustomerStatement=function(){$('custStatementModal')?.remove()}
 function applyTheme(t,notify){if(!THEMES.includes(t))t='dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem(THEME_KEY,t)}catch(e){}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='light'?'#f3f5f9':t==='navy'?'#0d1119':'#000000');document.querySelectorAll('[data-theme-option]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-theme-option')===t));if(notify)toast(t==='light'?'تم تفعيل الوضع الفاتح ☀️':t==='navy'?'تم تفعيل الوضع الكحلي 🔵':'تم تفعيل الوضع الأسود ⚫')}
@@ -2301,7 +2301,7 @@ window.openImportPreview=function(x){
  const count=a=>Array.isArray(a)?a.length:0;
  const when=x.exportedAt?new Date(x.exportedAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}):'—';
  const html=`<div class="modal" id="importPreviewModal"><div class="modal-card" style="width:min(620px,100%)"><div class="modal-head"><div><h3>معاينة ملف النسخة الاحتياطية</h3><p class="muted" style="margin:4px 0 0">اتصدّر في: ${esc(when)}</p></div><button type="button" class="icon-btn" onclick="closeImportPreview()">✕</button></div><div class="stmt-sum"><div class="stmt-box"><small>الأصناف</small><b>${count(x.products)}</b></div><div class="stmt-box"><small>الفواتير</small><b>${count(x.sales)}</b></div><div class="stmt-box"><small>حركات المخزون</small><b>${count(x.moves)}</b></div><div class="stmt-box"><small>العملاء</small><b>${count(x.customers)}</b></div></div><div class="integrity-item"><span>⚠️</span><div>الاستعادة هتستبدل البيانات الحالية على الشمعة ده (${data.products.length} صنف · ${data.sales.length} فاتورة). هنحفظ نسخة تلقائية من الوضع الحالي قبل الاستعادة.</div></div><div class="modal-actions"><button type="button" class="secondary" onclick="closeImportPreview()">إلغاء</button><button type="button" onclick="doImportBackup()">استعادة النسخة</button></div></div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
 }
 window.closeImportPreview=function(){$('importPreviewModal')?.remove()}
 window.doImportBackup=function(){
@@ -2781,7 +2781,7 @@ window.openOrderEdit=function(id){
  <div id="oeTotals" class="oe-totals"></div>
  <div class="modal-actions"><button type="button" class="secondary" onclick="closeOrderEdit()">إلغاء</button><button type="button" id="oeSave" onclick="saveOrderEdit()">💾 حفظ التعديل</button></div>
  </div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
  renderOeRows();oeRecalc();
 };
 window.closeOrderEdit=function(){$('oeModal')?.remove();orderEdit=null};
@@ -2870,7 +2870,7 @@ window.showOrderInvoice=function(id){
  $('orderInvoiceModal')?.remove();
  const snap=saleSnapshot(s);
  const html=`<div class="modal" id="orderInvoiceModal"><div class="modal-card" style="width:min(560px,100%)"><div class="modal-head"><div><h3>فاتورة #${esc(s.id)}</h3><p class="muted" style="margin:4px 0 0">${esc(s.date||'')}${s.orderCode?' · أوردر '+esc(s.orderCode):''}${s.voided?' · ⛔ ملغية':''}</p></div><button type="button" class="icon-btn" onclick="closeOrderInvoice()">✕</button></div>${s.voided?'<div class="alert bad" style="margin-bottom:10px">⛔ الفاتورة دي ملغية — سبب الإلغاء: '+esc(s.voidReason||'بدون سبب')+'</div>':''}${saleSummaryHT(snap,'تفاصيل الفاتورة',true)}<div class="modal-actions"><button type="button" class="secondary" onclick="closeOrderInvoice()">إغلاق</button></div></div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
 }
 window.closeOrderInvoice=function(){$('orderInvoiceModal')?.remove()}
 window.showPaymentProof=function(id){
@@ -2879,7 +2879,7 @@ window.showPaymentProof=function(id){
  $('payProofModal')?.remove();
  const c=o.customer||{};
  const html=`<div class="modal" id="payProofModal" onclick="if(event.target===this)this.remove()"><div class="modal-card" style="width:min(520px,100%)"><div class="modal-head"><div><h3>إثبات الدفع — ${esc(o.code)}</h3><p class="muted" style="margin:4px 0 0">${esc(c.name||'')}${o.payment_ref?' · رقم العملية: '+esc(o.payment_ref):''}</p></div><button type="button" class="icon-btn" onclick="$('payProofModal').remove()">✕</button></div><i src="${esc(o.payment_proof)}" alt="إثبات التحويل" style="width:100%;border-radius:12px;border:1px solid var(--line);display:block"><div class="modal-actions"><a class="secondary" href="${esc(o.payment_proof)}" download="proof-${esc(o.code)}.jpg" style="text-decoration:none;padding:9px 14px;border-radius:10px;border:1px solid var(--line);font-weight:900">⬇️ تحميل الصورة</a><button type="button" class="secondary" onclick="$('payProofModal').remove()">إغلاق</button></div></div></div>`;
- document.body.insertAdjacentHT('beforeend',html);
+ document.body.insertAdjacentHTML('beforeend',html);
 };
 function orderSlipHT(o){
  const c=o.customer||{};
