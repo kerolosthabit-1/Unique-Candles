@@ -1,4 +1,4 @@
-﻿-- ============================================================
+-- ============================================================
 --  Unique Candles — إعداد قاعدة بيانات المتجر على Supabase
 --  انسخ الكود ده كله والصقه في: SQL Editor  ثم اضغط Run
 --  (شغّل هذا الملف أولاً، ثم شغّل supabase-store.sql)
@@ -36,7 +36,7 @@ create policy shops_update on public.shops
 -- ============================================================
 --  تفعيل المزامنة الحية (Realtime)
 -- ============================================================
-do \$\$
+do $$
 begin
   if not exists (
     select 1 from pg_publication_tables
@@ -44,15 +44,15 @@ begin
   ) then
     alter publication supabase_realtime add table public.shops;
   end if;
-end \$\$;
+end $$;
 
 -- تحديث وقت آخر تعديل تلقائياً
 create or replace function public.touch_shops()
-returns trigger language plpgsql as \$\$
+returns trigger language plpgsql as $$
 begin
   new.updated_at = now();
   return new;
-end \$\$;
+end $$;
 
 drop trigger if exists shops_touch on public.shops;
 create trigger shops_touch before update on public.shops
