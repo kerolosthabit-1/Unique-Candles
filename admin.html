@@ -421,12 +421,22 @@ html[data-theme="dark"] .prod .bd .pr{color:var(--brand)}
             <button type="button" class="btn sm" id="addZone" style="margin-top:8px">＋ إضافة منطقة</button>
             <div class="section-title">💳 طرق الدفع</div>
             <div class="pay-checks" id="payChecks"></div>
+            <div class="form-grid" style="margin-top:12px">
+              <label class="field"><span>الديبوزت (العربون)</span>
+                <select name="depositType">
+                  <option value="percent">نسبة من إجمالي الأوردر</option>
+                  <option value="amount">مبلغ ثابت</option>
+                </select>
+              </label>
+              <label class="field"><span>قيمة الديبوزت (٪ أو ج.م)</span><input name="depositValue" type="number" min="0" step="1" placeholder="50"></label>
+            </div>
+            <p class="hint" style="margin-top:-4px">الديبوزت هو اللي العميل بيدفعه مقدمًا، والباقي بيتحصل عند التوصيل.</p>
             <label class="field" style="margin-top:12px"><span>بيانات الدفع (بتظهر للعميل)</span><textarea name="paymentInfo" placeholder="إنستاباي: 01xxxxxxxxx / المحفظة: 01xxxxxxxxx"></textarea></label>
             <div class="section-title">🏪 حالة المتجر</div>
             <label class="switch"><input type="checkbox" name="active" id="storeActive"><i></i><span>المتجر مفتوح لاستقبال الطلبات</span></label>
           </div>
           <div class="modal-f" style="justify-content:space-between">
-            <span class="hint" id="setHint">التعديلات بتتحفظ تلقائيًا</span>
+            <span class="hint" id="setHint">أي تعديل بيتحفظ لوحده</span>
             <div style="display:flex;gap:8px">
               <button type="button" class="btn" id="saveSettings">حفظ الآن</button>
               <a class="btn ghost" id="visitStore" target="_blank" rel="noopener">🌐 فتح المتجر</a>
@@ -451,7 +461,7 @@ html[data-theme="dark"] .prod .bd .pr{color:var(--brand)}
           <div class="card">
             <div class="card-h"><h3>📥 استيراد نسخة</h3></div>
             <div class="card-b" style="display:grid;gap:10px">
-              <p class="hint">اختر ملف JSON كنت نزّلته من هنا. الاستيراد بيعوّض المنتجات والإعدادات الحالية.</p>
+              <p class="hint">اختار ملف JSON كنت نزّلته من هنا. الاستيراد بيستبدل المنتجات والإعدادات الحالية.</p>
               <input type="file" id="importFile" accept="application/json,.json" class="inp">
               <button class="btn" id="importBtn" disabled>استيراد البيانات</button>
             </div>
@@ -476,13 +486,13 @@ const SB_KEY = 'sb_publishable_WIWODQq2vpJANTn865Hlcw_ZNCtSyhB';
 const SLUG = 'unique-candles';
 const CATS = ['شموع كلاسيك','شموع معطرة','شموع ديكور','هدايا','طقم شموع','اكسسوارات','أخرى'];
 const PAYS = [
-  { k:'cod',      t:'💵 الدفع عند الاستلام' },
+  { k:'deposit',  t:'🪙 ديبوزت (عربون)', pick:true },
   { k:'instapay', t:'🏦 إنستاباي' },
   { k:'wallet',   t:'📱 محفظة إلكترونية' }
 ];
 const ST = {
   new:{t:'جديد',c:'info'}, confirmed:{t:'مؤكد',c:'info'}, ready:{t:'جاهز',c:'warn'},
-  out_for_delivery:{t:'خرج للتوصيل',c:'warn'}, done:{t:'تم التسليم',c:'ok'},
+  out_for_delivery:{t:'خرج للتوصيل',c:'warn'}, done:{t:'اتسلّم',c:'ok'},
   rejected:{t:'مرفوض',c:'bad'}, cancelled:{t:'ملغي',c:'bad'}
 };
 const TITLES = { dashboard:'لوحة التحكم', products:'المنتجات', orders:'الطلبات', settings:'إعدادات المتجر', backup:'النسخ والاستيراد' };
@@ -593,7 +603,7 @@ async function doSignup(e){
   const { data, error } = await sb.auth.signUp({ email, password: p1 });
   btn.disabled = false; btn.textContent = 'إنشاء الحساب';
   if(error){ authMsg('مشكلة في إنشاء الحساب: ' + error.message, 'err'); return; }
-  if(data && data.session){ authMsg('تم إنشاء الحساب، جاري الدخول…', 'ok'); }
+  if(data && data.session){ authMsg('تم إنشاء الحساب، بندخّلك…', 'ok'); }
   else authMsg('تم إنشاء الحساب ✅ افتح الإيميل وأكد التسجيل، وبعدها سجّل الدخول.', 'ok');
 }
 async function logout(){
@@ -617,7 +627,8 @@ function defaultData(){
         slug: SLUG, name: 'Unique Candles', active: true,
         phone: '', whatsapp: '', address: '', hours: '', announcement: '',
         deliveryFee: 0, minOrder: 0, freeOver: 0, autoCancelHours: 24,
-        deliveryNote: '', paymentInfo: '', payments: ['cod'], zones: []
+        deliveryNote: '', paymentInfo: '', payments: ['deposit'],
+        depositType: 'percent', depositValue: 50, zones: []
       }
     }
   };
@@ -634,7 +645,11 @@ function normalizeData(d){
   const st = (d.settings.store && typeof d.settings.store === 'object') ? d.settings.store : {};
   d.settings.store = Object.assign(base.settings.store, st);
   d.settings.store.slug = SLUG;
-  if(!Array.isArray(d.settings.store.payments) || !d.settings.store.payments.length) d.settings.store.payments = ['cod'];
+  if(!Array.isArray(d.settings.store.payments) || !d.settings.store.payments.length) d.settings.store.payments = ['deposit'];
+  d.settings.store.payments = Array.from(new Set(d.settings.store.payments.map(k => k === 'cod' ? 'deposit' : k)));
+  if(!['percent','amount'].includes(d.settings.store.depositType)) d.settings.store.depositType = 'percent';
+  if(d.settings.store.depositValue == null || d.settings.store.depositValue === '') d.settings.store.depositValue = 50;
+  d.settings.store.depositValue = num(d.settings.store.depositValue);
   if(!Array.isArray(d.settings.store.zones)) d.settings.store.zones = [];
   if(d.settings.store.active == null) d.settings.store.active = true;
   ['deliveryFee','minOrder','freeOver'].forEach(k => { d.settings.store[k] = num(d.settings.store[k]); });
@@ -700,7 +715,7 @@ async function syncSlug(){
   }catch(e){ console.warn('slug sync:', e); }
 }
 function scheduleSave(){
-  setSync('busy', 'جاري الحفظ…');
+  setSync('busy', 'بيتحفظ…');
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveNow, 700);
 }
@@ -728,7 +743,7 @@ function go(next){
   $('#viewTitle').textContent = TITLES[next];
   $('#side').classList.remove('open');
   $('#scrim').classList.remove('on');
-  if(next === 'orders' && !loadedOrders) loadOrders();
+  if(next === 'orders'){ if(!loadedOrders) loadOrders(); renderOrders(); }
   if(next === 'dashboard') renderDashboard();
   if(next === 'settings') renderSettings();
   if(next === 'backup') renderAccount();
@@ -760,7 +775,7 @@ function renderDashboard(){
     '<div class="stat a"><div class="t">المنتجات</div><div class="v">' + prods.length + '</div><div class="s">' + (prods.length - visible.length) + ' مخفي</div></div>' +
     '<div class="stat b"><div class="t">قطع في المخزون</div><div class="v">' + stock + '</div><div class="s">' + low.length + ' منتج مخزونه قليل</div></div>' +
     '<div class="stat c"><div class="t">طلبات جديدة</div><div class="v">' + newCount + '</div><div class="s">' + todayOrders.length + ' طلب النهارده</div></div>' +
-    '<div class="stat d"><div class="t">مبيعات اليوم (تم التسليم)</div><div class="v" style="font-size:18px">' + money(sales) + '</div><div class="s">' + orders.length + ' إجمالي الطلبات</div></div>';
+    '<div class="stat d"><div class="t">مبيعات اليوم (اتسلّم)</div><div class="v" style="font-size:18px">' + money(sales) + '</div><div class="s">' + orders.length + ' إجمالي الطلبات</div></div>';
 
   const recent = orders.slice(0, 6);
   $('#dashOrders').innerHTML = recent.length ? recent.map(o => {
@@ -1052,6 +1067,7 @@ async function loadOrders(silent){
 }
 function orderStatus(o){ return ST[o.status] || { t:o.status || '—', c:'' }; }
 function orderPayLabel(k){
+  if(k === 'cod') return 'دفع عند الاستلام (طلب قديم)';
   const p = PAYS.find(x => x.k === k);
   return p ? p.t.replace(/^[^\s]+\s/, '') : (k || '—');
 }
@@ -1061,7 +1077,7 @@ function orderCard(o){
   const items = Array.isArray(o.items) ? o.items : [];
   const qty = items.reduce((n, x) => n + num(x.qty), 0);
   const nextMap = { new:'confirmed', confirmed:'ready', ready:'out_for_delivery', out_for_delivery:'done' };
-  const nextText = { new:'قبول الطلب', confirmed:'جاهز للتوصيل', ready:'خرج للتوصيل', out_for_delivery:'تم التسليم' };
+  const nextText = { new:'قبول الطلب', confirmed:'جاهز للتوصيل', ready:'خرج للتوصيل', out_for_delivery:'اتسلّم' };
   const next = nextMap[o.status];
   const active = ['new','confirmed','ready','out_for_delivery'].includes(o.status);
   return '<div class="order" data-id="' + esc(o.id) + '">' +
@@ -1074,6 +1090,7 @@ function orderCard(o){
       (c.area ? '<span>📍 <b>' + esc(c.area) + '</b></span>' : '') +
       '<span>🛍️ ' + qty + ' قطعة</span>' +
       '<span>💳 ' + esc(orderPayLabel(o.payment)) + '</span>' +
+      (num(o.deposit) > 0 ? '<span>🪙 ديبوزت ' + money(o.deposit) + ' · الباقي ' + money(num(o.total) - num(o.deposit)) + '</span>' : '') +
       '<span class="pay-total">' + money(o.total) + '</span>' +
     '</div>' +
     '<div class="oa">' +
@@ -1135,7 +1152,7 @@ function applyOrderStock(o, saleId){
     id:saleId, date, day, ts:Date.now(), items:saleItems,
     subtotal:num(o.subtotal), discount:0, total:num(o.total), paid:num(o.total), change:0,
     profit:saleItems.reduce((s, x) => s + x.profit, 0),
-    method:o.payment === 'cod' ? 'cash' : o.payment, channel:'store',
+    method:o.payment === 'deposit' ? 'deposit' : (o.payment || 'deposit'), channel:'store',
     orderCode:o.code || '', deliveryFee:num(o.delivery_fee),
     customer:{ id:'', name:(o.customer && o.customer.name) || 'عميل المتجر' }
   });
@@ -1160,7 +1177,7 @@ async function finishOrder(o){
   o.updated_at = new Date().toISOString();
   await saveNow();
   renderOrders(); renderProducts(); renderDashboard(); updateNavCount();
-  toast('تم التسليم وخصم المخزون ✅', 'ok');
+  toast('اتسلّم وخصم المخزون ✅', 'ok');
 }
 async function setOrderStatus(id, status){
   const o = orders.find(x => String(x.id) === String(id));
@@ -1172,7 +1189,7 @@ async function setOrderStatus(id, status){
     o.status = status;
     o.updated_at = new Date().toISOString();
     renderOrders(); renderDashboard(); updateNavCount();
-    toast('تم تحديث حالة الطلب: ' + (ST[status] ? ST[status].t : status), 'ok');
+    toast('الطلب بقى: ' + (ST[status] ? ST[status].t : status), 'ok');
   }catch(e){ toast('مش قادر أحدّث الطلب: ' + e.message, 'bad'); }
 }
 function openOrder(id){
@@ -1202,7 +1219,11 @@ function openOrder(id){
         (o.note ? '<div class="det-row"><span>ملاحظة العميل</span><b>' + esc(o.note) + '</b></div>' : '') +
         '<div class="det-row"><span>الإجمالي الفرعي</span><b>' + money(o.subtotal) + '</b></div>' +
         '<div class="det-row"><span>التوصيل</span><b>' + money(o.delivery_fee) + '</b></div>' +
-        '<div class="det-row"><span style="font-weight:900;color:var(--text)">الإجمالي</span><b style="font-size:16px;color:var(--brand2)">' + money(o.total) + '</b></div>' +
+        '<div class="det-row"><span style="font-weight:900;color:var(--text)">إجمالي الأوردر</span><b>' + money(o.total) + '</b></div>' +
+        (num(o.deposit) > 0
+          ? '<div class="det-row"><span>🪙 الديبوزت المدفوع</span><b style="color:var(--ok)">' + money(o.deposit) + '</b></div>' +
+            '<div class="det-row"><span>الباقي عند التوصيل</span><b style="font-size:16px;color:var(--brand2)">' + money(num(o.total) - num(o.deposit)) + '</b></div>'
+          : '<div class="det-row"><span style="font-weight:900;color:var(--text)">المطلوب</span><b style="font-size:16px;color:var(--brand2)">' + money(o.total) + '</b></div>') +
         '<p class="hint" style="margin-top:10px">📅 ' + fmtDate(o.created_at) + '</p>' +
         (o.payment_proof ? '<p class="hint">📎 في صورة تحويل مرفوعة مع الطلب</p>' : '') +
       '</div>' +
@@ -1219,6 +1240,8 @@ function renderSettings(){
   ['name','phone','whatsapp','address','hours','announcement','deliveryFee','minOrder','freeOver','autoCancelHours','deliveryNote','paymentInfo']
     .forEach(k => { if(f.elements[k]) f.elements[k].value = st[k] == null ? '' : st[k]; });
   $('#storeActive').checked = st.active !== false;
+  if(f.elements.depositType) f.elements.depositType.value = st.depositType || 'percent';
+  if(f.elements.depositValue) f.elements.depositValue.value = st.depositValue == null ? 50 : st.depositValue;
   $('#slugPill').textContent = SLUG;
   renderZones();
   renderPayments();
@@ -1378,7 +1401,7 @@ function bindEvents(){
     if(!el.name) return;
     const st = DATA.settings.store;
     if(el.name === 'active') st.active = el.checked;
-    else if(['deliveryFee','minOrder','freeOver','autoCancelHours'].includes(el.name)) st[el.name] = num(el.value);
+    else if(['deliveryFee','minOrder','freeOver','autoCancelHours','depositValue'].includes(el.name)) st[el.name] = num(el.value);
     else st[el.name] = el.value;
     if(el.name === 'name'){
       st.name = el.value;
@@ -1408,8 +1431,8 @@ function bindEvents(){
   };
   $('#payChecks').onchange = () => {
     const list = $$('#payChecks input:checked').map(i => i.value);
-    DATA.settings.store.payments = list.length ? list : ['cod'];
-    if(!list.length){ renderPayments(); toast('لازم طريقة دفع واحدة على الأقل — رجعنا الدفع عند الاستلام', 'warn'); }
+    DATA.settings.store.payments = list.length ? list : ['deposit'];
+    if(!list.length){ renderPayments(); toast('لازم طريقة دفع واحدة على الأقل — رجّعنا الديبوزت', 'warn'); }
     scheduleSave();
   };
   $('#saveSettings').onclick = async () => {
@@ -1467,7 +1490,7 @@ async function enter(u){
   bindEvents();
   if(!window.supabase){
     showAuth();
-    authMsg('تعذر تحميل مكتبة الاتصال بـ Supabase. راجع الإنترنت وأعد تحميل الصفحة.', 'err');
+    authMsg('مش قادرين نحمّل مكتبة الاتصال بـ Supabase. راجع الإنترنت وأعد تحميل الصفحة.', 'err');
     return;
   }
   sb = window.supabase.createClient(SB_URL, SB_KEY, {

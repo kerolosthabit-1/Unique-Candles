@@ -78,11 +78,12 @@ create table if not exists public.orders (
   shop_id       text not null,
   customer      jsonb not null default '{}'::jsonb,
   fulfillment   text not null default 'delivery' check (fulfillment in ('delivery', 'pickup')),
-  payment       text not null default 'cod',
+  payment       text not null default 'deposit',
   items         jsonb not null default '[]'::jsonb,
   subtotal      numeric(12,2) not null default 0,
   delivery_fee  numeric(12,2) not null default 0,
   total         numeric(12,2) not null default 0,
+  deposit       numeric(12,2) not null default 0,
   status        text not null default 'new',
   note          text not null default '',
   reject_reason text not null default '',
@@ -96,6 +97,7 @@ create table if not exists public.orders (
 -- ترقية قواعد البيانات القديمة (آمنة للتكرار)
 alter table public.orders add column if not exists payment_ref   text not null default '';
 alter table public.orders add column if not exists payment_proof text not null default '';
+alter table public.orders add column if not exists deposit       numeric(12,2) not null default 0;
 
 alter table public.orders drop constraint if exists orders_status_check;
 alter table public.orders
@@ -396,8 +398,10 @@ begin
       'paymentInfo',  coalesce(cfg ->> 'paymentInfo', ''),
       'payments',     case
                         when jsonb_typeof(cfg -> 'payments') = 'array' then cfg -> 'payments'
-                        else '["cod"]'::jsonb
-                      end
+                        else '["deposit"]'::jsonb
+                      end,
+      'depositType',  coalesce(nullif(cfg ->> 'depositType', ''), 'percent'),
+      'depositValue', coalesce(nullif(cfg ->> 'depositValue', '')::numeric, 50)
     ),
     'products', prods
   );
@@ -413,7 +417,7 @@ create or replace function public.store_place_order(
   p_customer     jsonb,
   p_items        jsonb,
   p_fulfillment  text default 'delivery',
-  p_payment      text default 'cod',
+  p_payment      text default 'deposit',
   p_note         text default ''
 )
 returns jsonb
@@ -446,6 +450,7 @@ declare
   v_subtotal  numeric := 0;
   v_delivery  numeric := 0;
   v_total     numeric;
+  v_deposit   numeric := 0;
   v_min       numeric := 0;
   v_code      text;
   v_id        uuid;
@@ -500,7 +505,7 @@ begin
   end if;
 
   v_fulfill := case when p_fulfillment = 'pickup' then 'pickup' else 'delivery' end;
-  v_payment := case when p_payment in ('cod', 'instapay', 'wallet') then p_payment else 'cod' end;
+  v_payment := case when p_payment in ('deposit', 'instapay', 'wallet') then p_payment else 'deposit' end;
 
   if length(v_name) < 2 then
     return jsonb_build_object('ok', false, 'error', 'name');
@@ -715,6 +720,18 @@ begin
 
   v_total := v_subtotal + v_delivery;
 
+  -- الديبوزت (العربون): بيتحسب بس لو العميل اختار يدفع ديبوزت
+  if v_payment = 'deposit' then
+    if coalesce(cfg ->> 'depositType', 'percent') = 'amount' then
+      v_deposit := coalesce(nullif(cfg ->> 'depositValue', '')::numeric, 0);
+    else
+      v_deposit := round(v_total * coalesce(nullif(cfg ->> 'depositValue', '')::numeric, 50) / 100.0, 2);
+    end if;
+    v_deposit := least(greatest(v_deposit, 0), v_total);
+  else
+    v_deposit := 0;
+  end if;
+
   loop
     v_attempt := v_attempt + 1;
     v_code := 'UC-' || upper(substr(md5(random()::text || clock_timestamp()::text || v_attempt::text), 1, 6));
@@ -724,7 +741,7 @@ begin
 
   insert into public.orders (
     code, shop_id, customer, fulfillment, payment, items,
-    subtotal, delivery_fee, total, status, note, payment_ref, payment_proof
+    subtotal, delivery_fee, total, deposit, status, note, payment_ref, payment_proof
   ) values (
     v_code, st.shop_id,
     jsonb_build_object(
@@ -735,7 +752,7 @@ begin
       'zone', v_zone
     ),
     v_fulfill, v_payment, v_lines,
-    v_subtotal, v_delivery, v_total, 'new',
+    v_subtotal, v_delivery, v_total, v_deposit, 'new',
     left(coalesce(p_note, ''), 500),
     v_pay_ref, v_pay_proof
   )
@@ -748,6 +765,8 @@ begin
     'subtotal', v_subtotal,
     'deliveryFee', v_delivery,
     'total', v_total,
+    'deposit', v_deposit,
+    'dueOnDelivery', v_total - v_deposit,
     'zone', v_zone
   );
 
@@ -798,6 +817,8 @@ begin
       'subtotal', o.subtotal,
       'deliveryFee', o.delivery_fee,
       'total', o.total,
+      'deposit', o.deposit,
+      'dueOnDelivery', o.total - o.deposit,
       'note', o.note,
       'rejectReason', o.reject_reason,
       'area', coalesce(nullif(o.customer ->> 'zone', ''), o.customer ->> 'area', ''),
