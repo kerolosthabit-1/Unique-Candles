@@ -451,7 +451,8 @@ declare
   v_delivery  numeric := 0;
   v_total     numeric;
   v_deposit   numeric := 0;
-  v_min       numeric := 0;
+  v_min       int := 0;
+  v_pieces    int := 0;
   v_code      text;
   v_id        uuid;
   v_lines     jsonb := '[]'::jsonb;
@@ -673,6 +674,7 @@ begin
 
     v_price := coalesce(nullif(v_prod ->> 'storePrice', '')::numeric, nullif(v_prod ->> 'price', '')::numeric, 0);
     v_subtotal := v_subtotal + (v_price * v_qty);
+    v_pieces   := v_pieces + v_qty;
 
     v_lines := v_lines || jsonb_build_array(jsonb_build_object(
       'id',       v_prod ->> 'id',
@@ -685,9 +687,9 @@ begin
     ));
   end loop;
 
-  v_min := coalesce(nullif(cfg ->> 'minOrder', '')::numeric, 0);
-  if v_min > 0 and v_subtotal < v_min then
-    return jsonb_build_object('ok', false, 'error', 'min_order', 'min', v_min);
+  v_min := greatest(0, coalesce(nullif(cfg ->> 'minOrder', '')::int, 0));
+  if v_min > 0 and v_pieces < v_min then
+    return jsonb_build_object('ok', false, 'error', 'min_order', 'min', v_min, 'pieces', v_pieces);
   end if;
 
   v_zones := case when jsonb_typeof(cfg -> 'zones') = 'array' then cfg -> 'zones' else '[]'::jsonb end;

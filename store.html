@@ -1349,7 +1349,7 @@ function hydrateStore(){
       ? `<span>🚚 <b>مناطق التوصيل:</b> ${zs.length} منطقة — السعر بيتحدد حسب المنطقة</span>`
       : (store.deliveryFee>0?`<span>🚚 <b>رسوم التوصيل:</b> ${money(store.deliveryFee)}</span>`:'<span>🚚 <b>التوصيل:</b> حسب المنطقة (بيتحدد عند التأكيد)</span>'),
     free>0?`<span>🎁 <b>توصيل مجاني</b> للأوردرات فوق ${money(free)}</span>`:'',
-    Number(store.minOrder)>0?`<span>🛒 <b>أقل قيمة أوردر:</b> ${money(store.minOrder)}</span>`:'',
+    Number(store.minOrder)>0?`<span>🛒 <b>أقل عدد قطع للأوردر:</b> ${Math.floor(Number(store.minOrder)||0)} قطعة</span>`:'',
     `<span>🪙 <b>الدفع:</b> ${esc(payLabels)} — والباقي عند التوصيل</span>`
   ].filter(Boolean).join('');
   if($('#cartNote'))$('#cartNote').textContent=(zs.length?'رسوم التوصيل بتتحسب حسب منطقتك في الخطوة الجاية. ':'رسوم التوصيل بتتحسب في الخطوة الجاية. ')+'هتدفع ديبوزت مقدم والباقي عند التوصيل.';
@@ -1733,8 +1733,9 @@ function openCheckout(){
   if(!lines.length){toast('السلة فاضية');return}
   if(store&&store.active===false){toast('المتجر مقفول مؤقتًا');return}
   const sub=cartSubtotal();
-  const min=Number(store&&store.minOrder)||0;
-  if(min>0&&sub<min){toast(`أقل قيمة للأوردر ${money(min)} — ضيف ${money(min-sub)} كمان`);return}
+  const minQty=Math.floor(Number(store&&store.minOrder)||0);
+  const pieces=cartCount();
+  if(minQty>0&&pieces<minQty){toast(`أقل عدد قطع للأوردر ${minQty} قطعة — ضيف ${minQty-pieces} كمان`);return}
   closeCart();
   $('#checkoutAlert').innerHTML='';
   $('#coNote').value='';
@@ -1806,12 +1807,13 @@ function renderCheckoutSummary(){
     ${payment==='deposit'?`<div class="alert warn" style="margin:9px 0 0">${(payProof||payRef)?'✅ إثبات التحويل وصل — هنراجعه ونأكد طلبك.':'📎 حوّل '+money(dep)+' ديبوزت وارفع صورة التحويل أو اكتب رقم العملية عشان نأكد طلبك بسرعة.'}</div>`
       :payment==='instapay'?`<div class="alert warn" style="margin:9px 0 0">${(payProof||payRef)?'✅ إثبات التحويل وصل — هنراجعه ونأكد طلبك.':'📎 حوّل '+money(total)+' وارفع صورة التحويل أو اكتب رقم العملية عشان نأكد طلبك.'}</div>`
       :`<div class="alert warn" style="margin:9px 0 0">💳 هنتواصل معاك لتأكيد الدفع عبر ${PAY_LABEL[payment]||esc(payment)}.</div>`}`;
-  const min=Number(store&&store.minOrder)||0;
+  const minQty=Math.floor(Number(store&&store.minOrder)||0);
+  const pieces=cartCount();
   const needZone=fulfillment==='delivery'&&zs.length>0&&!zone;
-  $('#coFine').textContent=min>0&&sub<min
-    ?`أقل قيمة للأوردر ${money(min)} — ناقص ${money(min-sub)}`
+  $('#coFine').textContent=minQty>0&&pieces<minQty
+    ?`أقل عدد قطع للأوردر ${minQty} قطعة — ناقص ${minQty-pieces}`
     :(needZone?'اختار منطقة التوصيل عشان نكمل.':'لما تدوس «تأكيد الأوردر» يبقى موافق على بيانات الطلب.');
-  $('#placeOrderBtn').disabled=!!busy||(min>0&&sub<min)||!lines.length||needZone;
+  $('#placeOrderBtn').disabled=!!busy||(minQty>0&&pieces<minQty)||!lines.length||needZone;
 }
 function validateCheckout(){
   const name=$('#coName').value.trim();
@@ -1912,7 +1914,7 @@ function orderError(d){
     case 'zone':return 'منطقة التوصيل اتغيّرت — اقفل الصفحة وافتحها تاني واختار منطقتك.';
     case 'empty':return 'السلة فاضية.';
     case 'out_of_stock':return `«${d.item||'صنف'}» خلص أو الكمية المتبقية ${d.available||0}. عدّل السلة وجرّب تاني.`;
-    case 'min_order':return `أقل قيمة للأوردر ${money(d.min)}.`;
+    case 'min_order':return `أقل عدد قطع للأوردر ${Number(d.min)||0} قطعة.`;
     case 'rate_limit':return 'عملت طلبات كتير في وقت قصير — استنى شوية وجرّب.';
     case 'item_missing':return 'في صنف اتشال من المتجر — حدّث الصفحة.';
     case 'item_hidden':return `«${d.item||'الصنف'}» مش متاح حاليًا.`;
