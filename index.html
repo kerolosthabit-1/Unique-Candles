@@ -1945,7 +1945,7 @@ function showSuccess(o){
   $('#successBody').innerHTML=`<div class="success">
     <div class="tick">✓</div>
     <h3>استلمنا أوردرك 🎉</h3>
-    <p>هنتواصل معاك على ${esc(o.phone||'رقمك')} لتأكيد التفاصيل.</p>
+    <p>هنتواصل معاك على ${esc(o.phone||'رقمك')} لتأكيد التفاصيل.${giftOn ? '<br>🎁 تم تسجيل الطلب كهدية.' : ''}</p>
     <div class="big-code">${esc(o.code)}</div>
     <div class="total">إجمالي الأوردر: ${money(o.total)}</div>
     ${Number(o.deposit)>0?`<div class="hintbox">🪙 <b>الديبوزت:</b> ${money(o.deposit)}<br>💵 <b>الباقي عند التوصيل:</b> ${money(Number(o.dueOnDelivery)||Math.max(0,o.total-o.deposit))}</div>`:''}
