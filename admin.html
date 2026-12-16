@@ -392,13 +392,14 @@ html[data-theme="dark"] .prod .bd .pr{color:var(--brand)}
       </section>
 
       <section class="view" data-view="orders" hidden>
+        <div class="bar" style="margin-bottom:10px"><input id="orderSearch" class="inp" placeholder="دور برقم الطلب / اسم العميل / الموبايل..." style="max-width:420px"><div class="spacer"></div><span class="hint" id="ordersCountHint"></span><button class="btn sm ghost" id="btnExportOrders" type="button">تصدير Excel/CSV</button></div>
         <div class="tabs" id="orderTabs"></div>
         <div id="ordersList"></div>
       </section>
 
       <section class="view" data-view="settings" hidden>
         <form id="setForm" class="card" autocomplete="off">
-          <div class="card-h"><h3>⚙️ إعدادات المتجر والتوصيل</h3><div class="spacer"></div><span class="pill" id="slugPill">unique-candles</span></div>
+          <div class="card-h"><h3>⚙️ إعدادات المتجر والتوصيل</h3><div class="spacer"></div><button type="button" class="btn sm ghost" id="copyStoreLinkBtn">نسخ رابط المتجر</button><span class="pill" id="slugPill">unique-candles</span></div>
           <div class="card-b">
             <div class="form-grid">
               <label class="field"><span>اسم المتجر (الظاهر للعملاء)</span><input name="name" placeholder="Unique Candles"></label>
@@ -837,6 +838,7 @@ function renderProducts(){
       '</div>' +
       '<div class="ft">' +
         '<button class="btn sm" data-act="edit" data-id="' + esc(p.id) + '">تعديل</button>' +
+        '<button class="btn sm ghost" data-act="dup" data-id="' + esc(p.id) + '">نسخ</button>' +
         '<button class="btn sm ghost" data-act="hide" data-id="' + esc(p.id) + '">' + (p.hidden ? 'إظهار' : 'إخفاء') + '</button>' +
         '<button class="btn sm danger" data-act="del" data-id="' + esc(p.id) + '">حذف</button>' +
       '</div></article>';
@@ -1080,10 +1082,11 @@ function orderCard(o){
   const nextText = { new:'قبول الطلب', confirmed:'جاهز للتوصيل', ready:'خرج للتوصيل', out_for_delivery:'اتسلّم' };
   const next = nextMap[o.status];
   const active = ['new','confirmed','ready','out_for_delivery'].includes(o.status);
+  const giftBadge = (c.gift||c.giftTo||c.giftMsg) ? '<span class="pill" style="background:#fff0f6;color:#b4235a;border:1px solid #f7c6da">🎁 هدية</span>' : '';
   return '<div class="order" data-id="' + esc(o.id) + '">' +
     '<div class="oh"><span class="code">' + esc(o.code || '#' + String(o.id).slice(0, 6)) + '</span>' +
       '<span class="when">' + fmtDate(o.created_at) + '</span><div class="spacer"></div>' +
-      '<span class="pill ' + s.c + '">' + esc(s.t) + '</span></div>' +
+      '<span class="pill ' + s.c + '">' + esc(s.t) + '</span>' + giftBadge + '</div>' +
     '<div class="ob">' +
       '<span>👤 <b>' + esc(c.name || 'عميل') + '</b></span>' +
       (c.phone ? '<span>📱 <b>' + esc(c.phone) + '</b></span>' : '') +
@@ -1096,8 +1099,11 @@ function orderCard(o){
     '<div class="oa">' +
       (next ? '<button class="btn sm primary" data-act="next" data-id="' + esc(o.id) + '" data-to="' + next + '">' + nextText[o.status] + '</button>' : '') +
       '<button class="btn sm ghost" data-act="view" data-id="' + esc(o.id) + '">التفاصيل</button>' +
+      ((o.customer&&o.customer.phone)?'<button class="btn sm ghost" data-act="wa" data-id="' + esc(o.id) + '">واتساب</button>':'') +
+      '<button class="btn sm ghost" data-act="copy" data-id="' + esc(o.id) + '">نسخ الملخص</button>' +
+      '<button class="btn sm ghost" data-act="print" data-id="' + esc(o.id) + '">طباعة</button>' +
       (active ? '<span class="spacer"></span><button class="btn sm danger" data-act="cancel" data-id="' + esc(o.id) + '">إلغاء</button>' : '') +
-    '</div></div>';
+    '</div></div>';    '</div></div>';
 }
 function renderOrders(){
   const counts = { all: orders.length };
@@ -1286,6 +1292,45 @@ function download(name, text){
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
 }
+
+function exportOrdersCsv(){
+  const rows = [['الكود','التاريخ','العميل','الموبايل','المنطقة','العنوان','الأصناف','عدد القطع','الإجمالي','الديبوزت','الباقي','الدفع','الحالة','هدية','ملاحظات']];
+  orders.forEach(o=>{
+    const c=o.customer||{}; const items=Array.isArray(o.items)?o.items:[];
+    const qty=items.reduce((n,x)=>n+num(x.qty),0);
+    const itemsTxt=items.map(it=>it.name+' x'+num(it.qty)).join(' | ');
+    const gift=(c.gift||c.giftTo||c.giftMsg)?([c.giftTo?('إلى '+c.giftTo):'',c.giftMsg?('رسالة: '+c.giftMsg):''].filter(Boolean).join(' - ')):'';
+    rows.push([o.code||'', fmtDate(o.created_at), c.name||'', c.phone||'', c.area||'', c.address||'', itemsTxt, qty, num(o.total), num(o.deposit), Math.max(0,num(o.total)-num(o.deposit)), orderPayLabel(o.payment), ((ST[o.status]||{}).t||o.status||''), gift, (c.notes||o.note||'')]);
+  });
+  const csv = rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='unique-candles-orders.csv'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  toast('تم تنزيل ملف الطلبات ✅', 'ok');
+}
+
+function printOrder(o){
+  const c=o.customer||{}; const items=Array.isArray(o.items)?o.items:[];
+  const due=Math.max(0,num(o.total)-num(o.deposit));
+  const rows = items.map(it=>{
+    const opts = it.opts && typeof it.opts==='object' ? Object.values(it.opts).filter(Boolean).join(' / ') : (it.variant||'');
+    return '<tr><td>' + esc(it.name||'منتج') + (opts?'<div style="color:#777;font-size:11px">'+esc(opts)+'</div>':'') + '</td><td style="text-align:center">'+num(it.qty)+'</td><td style="text-align:left">'+money(num(it.price)*num(it.qty))+'</td></tr>';
+  }).join('') || '<tr><td colspan="3">مفيش أصناف</td></tr>';
+  const gift = (c.gift||c.giftTo||c.giftMsg) ? '<div class="box"><b>🎁 هدية</b><div style="margin-top:6px;font-size:13px">' + esc([c.giftTo?('إلى: '+c.giftTo):'', c.giftFrom?('من: '+c.giftFrom):'', c.giftMsg?('الرسالة: '+c.giftMsg):''].filter(Boolean).join(' — ') || 'طلب هدية') + '</div></div>' : '';
+  const html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(o.code||'طلب') + '</title>' +
+    '<style>body{font-family:Tahoma,Arial,sans-serif;padding:18px;color:#222}h1{margin:0 0 4px;font-size:22px}.muted{color:#666;font-size:12px;margin-bottom:14px}.box{border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0}table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}th{background:#faf7f4;text-align:right}.tot{margin-top:10px;font-size:14px}.tot b{font-size:16px}.row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:13px}.brand{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid #eee;padding-bottom:10px;margin-bottom:10px}</style></head><body>' +
+    '<div class="brand"><div><h1>Unique Candles</h1><div class="muted">تفاصيل طلب</div></div><div style="text-align:left"><div style="font-weight:800;font-size:16px">' + esc(o.code||'') + '</div><div class="muted">' + fmtDate(o.created_at) + '</div></div></div>' +
+    '<div class="box"><div class="row"><span>العميل</span><b>' + esc(c.name||'-') + '</b></div><div class="row"><span>الموبايل</span><b>' + esc(c.phone||'-') + '</b></div><div class="row"><span>المنطقة</span><b>' + esc(c.area||'-') + '</b></div><div class="row"><span>العنوان</span><b>' + esc(c.address||'-') + '</b></div>' + ((c.notes||o.note)?'<div class="row"><span>ملاحظات</span><b>'+esc(c.notes||o.note)+'</b></div>':'') + '</div>' +
+    gift +
+    '<div class="box"><table><thead><tr><th>الصنف</th><th style="text-align:center">الكمية</th><th style="text-align:left">السعر</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="tot"><div class="row"><span>المنتجات</span><b>' + money(o.subtotal) + '</b></div><div class="row"><span>التوصيل</span><b>' + (num(o.deliveryFee)>0?money(o.deliveryFee):'مجاني') + '</b></div><div class="row" style="font-size:16px"><span>الإجمالي</span><b>' + money(o.total) + '</b></div>' + (num(o.deposit)>0?'<div class="row"><span>الديبوزت</span><b>'+money(o.deposit)+'</b></div><div class="row"><span>الباقي عند التوصيل</span><b>'+money(due)+'</b></div>':'') + '<div class="row"><span>طريقة الدفع</span><b>'+esc(orderPayLabel(o.payment))+'</b></div></div></div>' +
+    '<div class="muted" style="margin-top:16px">Unique Candles — هدية بتوصل بحب 🌸</div>' +
+    '<script>window.onload=function(){window.print();}<' + '/script></body></html>';
+  const w = window.open('', '_blank', 'width=900,height=700');
+  if(!w){ toast('المتصفح منع نافذة الطباعة', 'err'); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
 async function copyText(text){
   try{
     await navigator.clipboard.writeText(text);
@@ -1361,6 +1406,17 @@ function bindEvents(){
     const p = productById(btn.dataset.id);
     if(!p) return;
     if(btn.dataset.act === 'edit') openProduct(p.id);
+    if(btn.dataset.act === 'dup'){
+      const copy = clone(p);
+      copy.id = uid();
+      copy.name = (p.name || 'منتج') + ' - نسخة';
+      copy.hidden = true;
+      DATA.products.unshift(copy);
+      scheduleSave(); renderProducts(); renderDashboard();
+      toast('تم نسخ المنتج (مخفي لحد ما تراجعه) ✅', 'ok');
+      openProduct(copy.id);
+      return;
+    }
     if(btn.dataset.act === 'hide'){
       p.hidden = !p.hidden;
       scheduleSave(); renderProducts(); renderDashboard();
@@ -1381,11 +1437,42 @@ function bindEvents(){
     orderFilter = b.dataset.f;
     renderOrders();
   };
+  const orderSearch = $('#orderSearch');
+  const btnExportOrders = $('#btnExportOrders');
+  if(btnExportOrders) btnExportOrders.onclick = exportOrdersCsv;
+  if(orderSearch) orderSearch.oninput = () => renderOrders();
+  const copyStoreLinkBtn = $('#copyStoreLinkBtn');
+  if(copyStoreLinkBtn) copyStoreLinkBtn.onclick = () => {
+    const slug=(DATA&&DATA.settings&&DATA.settings.store&&DATA.settings.store.slug)||SLUG||'unique-candles';
+    copyText(location.origin + location.pathname.replace(/admin\.html.*$/,'') + 'index.html?store=' + encodeURIComponent(slug));
+  };
   $('#ordersList').onclick = async e => {
     const btn = e.target.closest('[data-act]');
     if(!btn) return;
     const id = btn.dataset.id;
+    const o = orders.find(x=>String(x.id)===String(id));
     if(btn.dataset.act === 'view') return openOrder(id);
+    if(btn.dataset.act === 'copy'){
+      if(!o) return;
+      const c=o.customer||{}; const items=(Array.isArray(o.items)?o.items:[]).map(it=>'- '+it.name+' x'+num(it.qty)+(it.opts&&Object.values(it.opts).filter(Boolean).length?' ('+Object.values(it.opts).filter(Boolean).join(' / ')+')':'')).join('\n');
+      const due=Math.max(0,num(o.total)-num(o.deposit));
+      const gift = (c.gift||c.giftTo||c.giftMsg) ? ('\nهدية 🎁: '+[c.giftTo?('إلى '+c.giftTo):'', c.giftMsg?('رسالة: '+c.giftMsg):''].filter(Boolean).join(' - ')) : '';
+      const txt='طلب '+(o.code||'')+'\nالاسم: '+(c.name||'-')+'\nالموبايل: '+(c.phone||'-')+'\nالعنوان: '+[c.address,c.area,c.zone].filter(Boolean).join(' - ')+gift+'\n\n'+items+'\n\nالإجمالي: '+money(o.total)+(num(o.deposit)>0?'\nالديبوزت: '+money(o.deposit)+'\nالباقي: '+money(due):'')+'\nالدفع: '+orderPayLabel(o.payment);
+      copyText(txt); return;
+    }
+    if(btn.dataset.act === 'wa'){
+      if(!o) return;
+      const c=o.customer||{}; const items=(Array.isArray(o.items)?o.items:[]).map(it=>'- '+it.name+' x'+num(it.qty)).join('\n');
+      const due=Math.max(0,num(o.total)-num(o.deposit));
+      const gift = (c.gift||c.giftTo||c.giftMsg) ? ('\n🎁 هدية'+(c.giftTo?(' لـ '+c.giftTo):'')+(c.giftMsg?('\nرسالة: '+c.giftMsg):'')) : '';
+      const txt='أهلًا '+(c.name||'')+' 🌸\nبخصوص طلبك '+(o.code||'')+' من Unique Candles\n'+items+gift+'\nالإجمالي: '+money(o.total)+(num(o.deposit)>0?'\nالديبوزت: '+money(o.deposit)+'\nالباقي عند التوصيل: '+money(due):'')+'\nالحالة: '+((ST[o.status]||{}).t||o.status||'');
+      const phone = String(c.phone||'').replace(/[^0-9]/g,'');
+      const p = phone.startsWith('0') ? '2'+phone : phone;
+      window.open('https://wa.me/'+p+'?text='+encodeURIComponent(txt),'_blank'); return;
+    }
+    if(btn.dataset.act === 'print'){
+      if(!o) return; printOrder(o); return;
+    }
     if(btn.dataset.act === 'next') return setOrderStatus(id, btn.dataset.to);
     if(btn.dataset.act === 'cancel'){
       const ok = await confirmBox('إلغاء الطلب', 'هيتم تحويل حالة الطلب لـ «ملغي» وتحرير المخزون المحجوز. متأكد؟', 'إلغاء الطلب', true);

@@ -679,7 +679,15 @@ html[data-theme="dark"] .ci-var{color:#7cf0bf}
           <img class="proof-preview" id="coProofImg" alt="إثبات التحويل" hidden>
         </div>
       </div>
-      <div class="field"><label>ملاحظات على الطلب (اختياري)</label><textarea id="coNote" maxlength="300" placeholder="أي تفاصيل تحب تضيفها..."></textarea></div>
+            <div class="field" style="border:1px solid #f0dccf;background:#fffaf7;border-radius:14px;padding:12px">
+        <label style="display:flex;align-items:center;gap:8px;font-weight:800;cursor:pointer;margin:0"><input type="checkbox" id="coGift" style="width:18px;height:18px"> 🎁 الطلب ده هدية؟</label>
+        <div id="giftFields" hidden style="margin-top:10px;display:grid;gap:10px">
+          <input id="coGiftTo" maxlength="60" placeholder="اسم اللي هتجيله الهدية (اختياري)" style="width:100%;padding:12px;border:1px solid #ecd9cd;border-radius:12px;background:#fff">
+          <textarea id="coGiftMsg" maxlength="180" placeholder="اكتب رسالة الهدية (هتتكتب مع الطلب) 💌" style="width:100%;padding:12px;border:1px solid #ecd9cd;border-radius:12px;background:#fff;min-height:72px;resize:vertical"></textarea>
+        </div>
+        <div style="margin-top:6px;color:#8a6a5d;font-size:12px">لو هدية، هنجهزها بشكل شيك ونضيف الرسالة 🌸</div>
+      </div>
+      <div class="field"><label>ملاحظات على الطلب (اختياري)</label><textarea id="coNote" maxlength="300" placeholder="أي تفاصيل تحب تضيفها (عنوان بالتفصيل، ميعاد مناسب...)"></textarea></div>
 
       <div class="summary" id="coSummary"></div>
     </div>
@@ -1852,7 +1860,10 @@ async function placeOrder(){
         area:fulfillment==='delivery'?v.area:'',
         zone:fulfillment==='delivery'?v.zone:'',
         paymentRef:payment==='instapay'?v.payRef:'',
-        paymentProof:payment==='instapay'?payProof:''
+        paymentProof:payment==='instapay'?payProof:'',
+        gift:!!document.getElementById('coGift')?.checked,
+        giftTo:String(document.getElementById('coGiftTo')?.value||'').trim(),
+        giftMsg:String(document.getElementById('coGiftMsg')?.value||'').trim()
       },
       p_items:lines.map(x=>({id:x.p.id,qty:x.qty,opts:x.v||{}})),
       p_fulfillment:fulfillment,
@@ -2057,6 +2068,9 @@ function bindEvents(){
     if(d){cart=cart.filter(i=>vKey(i.id,i.v)!==d.dataset.del);saveCart();renderCart();renderMobileBar();return}
   });
   $('#checkoutBtn').onclick=openCheckout;
+  const giftCb=document.getElementById('coGift'); const giftFields=document.getElementById('giftFields');
+  const syncGift=()=>{ if(giftFields&&giftCb) giftFields.hidden=!giftCb.checked; };
+  if(giftCb){ giftCb.addEventListener('change',syncGift); syncGift(); }
   $('#placeOrderBtn').onclick=placeOrder;
   $('#pmAdd').onclick=addCurrentProduct;
   document.addEventListener('click',e=>{

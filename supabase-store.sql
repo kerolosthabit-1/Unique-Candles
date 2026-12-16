@@ -751,7 +751,11 @@ begin
       'phone', v_phone,
       'address', v_address,
       'area', v_area,
-      'zone', v_zone
+      'zone', v_zone,
+      'notes', left(coalesce(p_note, ''), 500),
+      'gift', coalesce((p_customer->>'gift')::boolean, false),
+      'giftTo', left(trim(coalesce(p_customer->>'giftTo','')), 80),
+      'giftMsg', left(trim(coalesce(p_customer->>'giftMsg','')), 220)
     ),
     v_fulfill, v_payment, v_lines,
     v_subtotal, v_delivery, v_total, v_deposit, 'new',
