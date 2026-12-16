@@ -1939,6 +1939,7 @@ function orderError(d){
   }
 }
 function showSuccess(o){
+  const giftOn=!!document.getElementById('coGift')?.checked;
   const wa=waLink(`أوردر ${o.code} — ${money(o.total)}`);
   const pickup=false;
   $('#successBody').innerHTML=`<div class="success">
